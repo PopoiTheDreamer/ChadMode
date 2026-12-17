@@ -25,7 +25,6 @@
       --emerald-hover: #047857;
       --emerald-badge-bg: rgba(16, 185, 129, 0.14);
       --emerald-badge-border: rgba(5, 150, 105, 0.28);
-      --emerald-ring: rgba(5, 150, 105, 0.22);
       --emblem-stroke: #064e3b;
       --shadow-card: 0 18px 44px -12px rgba(15, 36, 27, 0.11), 0 4px 14px -4px rgba(5, 150, 105, 0.08);
       --shadow-btn: 0 2px 8px rgba(15, 36, 27, 0.05);
@@ -50,21 +49,15 @@
       --emerald-hover: #059669;
       --emerald-badge-bg: rgba(16, 185, 129, 0.16);
       --emerald-badge-border: rgba(16, 185, 129, 0.34);
-      --emerald-ring: rgba(16, 185, 129, 0.28);
       --emblem-stroke: #a7f3d0;
       --shadow-card: 0 22px 50px rgba(0, 0, 0, 0.52);
       --shadow-btn: 0 2px 10px rgba(0, 0, 0, 0.25);
       --shadow-toast: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html,
-    body {
+    html, body {
       min-height: 100%;
       width: 100%;
       background-color: var(--bg-page);
@@ -118,17 +111,7 @@
       transition: all var(--transition);
     }
 
-    .corner-toggle:hover {
-      color: var(--text-primary);
-      border-color: var(--emerald);
-      background: var(--bg-subtle);
-    }
-
-    .corner-toggle:focus-visible,
-    .btn-auth:focus-visible {
-      outline: 2px solid var(--emerald);
-      outline-offset: 2px;
-    }
+    .corner-toggle:hover { color: var(--text-primary); border-color: var(--emerald); background: var(--bg-subtle); }
 
     .login-card {
       position: relative;
@@ -144,7 +127,6 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
 
     .goat-badge {
@@ -157,15 +139,9 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 18px;
-      transition: background-color var(--transition), border-color var(--transition);
     }
 
-    .goat-badge svg {
-      width: 30px;
-      height: 30px;
-      color: var(--emblem-stroke);
-      display: block;
-    }
+    .goat-badge svg { width: 30px; height: 30px; color: var(--emblem-stroke); display: block; }
 
     .brand-title {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -176,20 +152,8 @@
       line-height: 1.2;
     }
 
-    .brand-subtitle {
-      margin-top: 5px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 26px;
-    }
-
-    .auth-actions {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .brand-subtitle { margin-top: 5px; font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-bottom: 26px; }
+    .auth-actions { width: 100%; display: flex; flex-direction: column; gap: 14px; }
 
     .btn-auth {
       width: 100%;
@@ -208,14 +172,8 @@
       transition: transform 0.12s ease, background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
 
-    .btn-auth:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .btn-auth:active {
-      transform: scale(0.985);
-    }
+    .btn-auth:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-auth:active { transform: scale(0.985); }
 
     .btn-google {
       background: var(--emerald);
@@ -224,11 +182,7 @@
       box-shadow: 0 4px 14px rgba(5, 150, 105, 0.24);
     }
 
-    .btn-google:hover {
-      background: var(--emerald-hover);
-      border-color: var(--emerald-hover);
-      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.32);
-    }
+    .btn-google:hover { background: var(--emerald-hover); border-color: var(--emerald-hover); box-shadow: 0 6px 18px rgba(5, 150, 105, 0.32); }
 
     .google-g-pill {
       width: 22px;
@@ -241,11 +195,7 @@
       flex-shrink: 0;
     }
 
-    .google-g-pill svg {
-      width: 13px;
-      height: 13px;
-      display: block;
-    }
+    .google-g-pill svg { width: 13px; height: 13px; display: block; }
 
     .divider-row {
       width: 100%;
@@ -258,26 +208,9 @@
       user-select: none;
     }
 
-    .divider-row::before,
-    .divider-row::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-      transition: background-color var(--transition);
-    }
-
-    .btn-guest {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      box-shadow: var(--shadow-btn);
-    }
-
-    .btn-guest:hover {
-      background: var(--bg-hover);
-      border-color: var(--emerald);
-    }
+    .divider-row::before, .divider-row::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .btn-guest { background: var(--bg-subtle); border: 1px solid var(--border-strong); color: var(--text-primary); box-shadow: var(--shadow-btn); }
+    .btn-guest:hover { background: var(--bg-hover); border-color: var(--emerald); }
 
     .status-feedback {
       margin-top: 16px;
@@ -290,10 +223,7 @@
       transition: opacity var(--transition), transform var(--transition);
     }
 
-    .status-feedback.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .status-feedback.visible { opacity: 1; transform: translateY(0); }
 
     .bottom-caption {
       margin-top: 16px;
@@ -303,7 +233,6 @@
       font-size: 12px;
       line-height: 1.55;
       color: var(--text-muted);
-      transition: border-color var(--transition);
     }
 
     .toast {
@@ -326,34 +255,14 @@
       text-align: center;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 480px) {
-      body {
-        padding: 16px 14px;
-      }
-
-      .login-card {
-        padding: 28px 20px 24px;
-        border-radius: 18px;
-      }
-
-      .brand-title {
-        font-size: 23px;
-      }
-
-      .brand-subtitle {
-        font-size: 13.5px;
-        margin-bottom: 22px;
-      }
-
-      .btn-auth {
-        min-height: 46px;
-        font-size: 13px;
-      }
+      body { padding: 16px 14px; }
+      .login-card { padding: 28px 20px 24px; border-radius: 18px; }
+      .brand-title { font-size: 23px; }
+      .brand-subtitle { font-size: 13.5px; margin-bottom: 22px; }
+      .btn-auth { min-height: 46px; font-size: 13px; }
     }
   </style>
 </head>
@@ -470,11 +379,14 @@
     });
 
     onAuthStateChanged(auth, (user) => {
-      if (user && localStorage.getItem("chadmode_auth_mode") === "google") {
+      const authMode = localStorage.getItem("chadmode_auth_mode");
+      if (user && authMode === "google") {
         showFeedback(`Signed in as ${user.email} — opening workspace...`);
         setTimeout(() => {
           window.location.href = TARGET_WORKSPACE;
         }, 350);
+      } else if (user && !authMode) {
+        localStorage.removeItem("chadmode_user_email");
       }
     });
 

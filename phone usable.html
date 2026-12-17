@@ -78,7 +78,6 @@
       --shadow-md: 0 14px 32px rgba(16, 27, 23, 0.12);
     }
 
-    /* Switchable User Theme Palettes (Emerald, Blue, Red, Orange, Black) */
     [data-palette="emerald"] {
       --accent: #10b981;
       --accent-hover: #059669;
@@ -279,11 +278,7 @@
       --flash-radial: rgba(8, 145, 178, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
@@ -297,16 +292,8 @@
       overflow: hidden;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: transparent;
-    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
 
     .studio-shell {
       display: flex;
@@ -331,11 +318,7 @@
       flex-shrink: 0;
     }
 
-    .studio-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .studio-brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-emblem {
       width: 34px;
@@ -349,16 +332,8 @@
       box-shadow: 0 3px 10px var(--accent-glow);
     }
 
-    .brand-emblem svg {
-      width: 21px;
-      height: 21px;
-      display: block;
-    }
-
-    .brand-meta {
-      display: flex;
-      flex-direction: column;
-    }
+    .brand-emblem svg { width: 21px; height: 21px; display: block; }
+    .brand-meta { display: flex; flex-direction: column; }
 
     .brand-name {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -400,15 +375,8 @@
       white-space: nowrap;
     }
 
-    .nav-tab:hover {
-      color: var(--text-primary);
-      background: var(--bg-hover);
-    }
-
-    .nav-tab.active {
-      background: var(--accent);
-      color: var(--accent-contrast);
-    }
+    .nav-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+    .nav-tab.active { background: var(--accent); color: var(--accent-contrast); }
 
     .nav-badge {
       background: rgba(0, 0, 0, 0.22);
@@ -420,12 +388,7 @@
       border-radius: var(--radius-pill);
     }
 
-    .studio-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .studio-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .search-box {
       display: flex;
@@ -438,17 +401,8 @@
       width: 175px;
     }
 
-    .search-box:focus-within {
-      border-color: var(--accent);
-    }
-
-    .search-box input {
-      border: none;
-      background: transparent;
-      outline: none;
-      width: 100%;
-      font-size: 12.5px;
-    }
+    .search-box:focus-within { border-color: var(--accent); }
+    .search-box input { border: none; background: transparent; outline: none; width: 100%; font-size: 12.5px; }
 
     .icon-action-btn {
       width: 32px;
@@ -486,12 +440,8 @@
       transition: all var(--transition);
     }
 
-    .auth-pill-btn:hover {
-      border-color: var(--accent);
-      background: var(--bg-hover);
-    }
+    .auth-pill-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
 
-    /* Theme Color Swatch Picker in Header */
     .palette-picker {
       display: inline-flex;
       align-items: center;
@@ -511,17 +461,13 @@
       transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.13s ease;
     }
 
-    .theme-dot-btn:hover {
-      transform: scale(1.18);
-    }
-
+    .theme-dot-btn:hover { transform: scale(1.18); }
     .theme-dot-btn.active {
       border-color: var(--text-primary);
       box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 3.5px var(--accent);
       transform: scale(1.12);
     }
 
-    /* Main Scrollable Studio Body */
     .studio-body {
       flex: 1;
       max-width: 100%;
@@ -538,9 +484,7 @@
       gap: 16px;
     }
 
-    .view-panel.active {
-      display: flex;
-    }
+    .view-panel.active { display: flex; }
 
     .btn-primary {
       background: var(--accent);
@@ -573,10 +517,7 @@
       transition: all var(--transition);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      background: var(--bg-hover);
-    }
+    .btn-ghost:hover { border-color: var(--accent); background: var(--bg-hover); }
 
     .field-input {
       background: var(--bg-subtle);
@@ -588,11 +529,8 @@
       width: 100%;
     }
 
-    .field-input:focus {
-      border-color: var(--accent);
-    }
+    .field-input:focus { border-color: var(--accent); }
 
-    /* Tasks Two-Column Academic Studio Layout */
     .tasks-bento {
       display: grid;
       grid-template-columns: 240px 1fr;
@@ -644,11 +582,7 @@
       transition: all var(--transition);
     }
 
-    .subject-item:hover {
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-    }
-
+    .subject-item:hover { background: var(--bg-subtle); color: var(--text-primary); }
     .subject-item.active {
       background: var(--accent-soft);
       border-color: var(--accent-border);
@@ -667,19 +601,8 @@
       white-space: nowrap;
     }
 
-    .subject-swatch {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .subject-count {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .subject-swatch { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .subject-count { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); }
 
     .subject-del-btn {
       font-size: 11px;
@@ -689,18 +612,8 @@
       opacity: 0.7;
     }
 
-    .subject-del-btn:hover {
-      color: var(--exam-color);
-      background: var(--exam-soft);
-      opacity: 1;
-    }
-
-    .task-feed-col {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-width: 0;
-    }
+    .subject-del-btn:hover { color: var(--exam-color); background: var(--exam-soft); opacity: 1; }
+    .task-feed-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
     .capture-deck {
       background: var(--bg-surface);
@@ -714,27 +627,9 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .capture-deck:focus-within {
-      border-color: var(--accent);
-    }
-
-    .capture-prefix {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      padding: 0 2px;
-    }
-
-    .capture-deck input[type="text"] {
-      flex: 1;
-      min-width: 180px;
-      border: none;
-      background: transparent;
-      outline: none;
-      font-size: 13.5px;
-      padding: 4px;
-    }
+    .capture-deck:focus-within { border-color: var(--accent); }
+    .capture-prefix { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--accent); padding: 0 2px; }
+    .capture-deck input[type="text"] { flex: 1; min-width: 180px; border: none; background: transparent; outline: none; font-size: 13.5px; padding: 4px; }
 
     .deck-select, .deck-date {
       background: var(--bg-subtle);
@@ -746,11 +641,7 @@
       outline: none;
     }
 
-    .task-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .task-group { display: flex; flex-direction: column; gap: 6px; }
 
     .group-label {
       font-size: 11.5px;
@@ -767,14 +658,7 @@
     }
 
     .group-label.overdue { color: var(--exam-color); }
-
-    .group-count {
-      font-family: 'JetBrains Mono', monospace;
-      background: var(--bg-subtle);
-      padding: 1px 7px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-    }
+    .group-count { font-family: 'JetBrains Mono', monospace; background: var(--bg-subtle); padding: 1px 7px; border-radius: var(--radius-pill); font-size: 11px; }
 
     .task-row {
       background: var(--bg-surface);
@@ -789,19 +673,9 @@
       transition: all var(--transition);
     }
 
-    .task-row:hover {
-      border-color: var(--accent-border);
-      background: var(--bg-hover);
-    }
-
-    .task-row.done {
-      opacity: 0.52;
-    }
-
-    .task-row.done .task-name {
-      text-decoration: line-through;
-      color: var(--text-secondary);
-    }
+    .task-row:hover { border-color: var(--accent-border); background: var(--bg-hover); }
+    .task-row.done { opacity: 0.52; }
+    .task-row.done .task-name { text-decoration: line-through; color: var(--text-secondary); }
 
     .chk-btn {
       width: 19px;
@@ -817,63 +691,16 @@
       flex-shrink: 0;
     }
 
-    .task-row.done .chk-btn {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-contrast);
-    }
-
-    .task-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .task-name {
-      font-weight: 600;
-      font-size: 13.5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .task-tags {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-
-    .pill-tag {
-      padding: 1px 7px;
-      border-radius: 5px;
-      font-weight: 600;
-      background: var(--bg-subtle);
-    }
-
-    .pill-tag.type-Exam {
-      background: var(--exam-soft);
-      color: var(--exam-color);
-    }
-
-    .pill-tag.type-Assignment {
-      background: var(--assign-soft);
-      color: var(--assign-color);
-    }
-
-    .star-btn {
-      font-size: 15px;
-      color: var(--text-muted);
-      padding: 2px 5px;
-    }
-
+    .task-row.done .chk-btn { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+    .task-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .task-name { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task-tags { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-secondary); }
+    .pill-tag { padding: 1px 7px; border-radius: 5px; font-weight: 600; background: var(--bg-subtle); }
+    .pill-tag.type-Exam { background: var(--exam-soft); color: var(--exam-color); }
+    .pill-tag.type-Assignment { background: var(--assign-soft); color: var(--assign-color); }
+    .star-btn { font-size: 15px; color: var(--text-muted); padding: 2px 5px; }
     .star-btn.starred { color: #f59e0b; }
 
-    /* Slide-Over Task Drawer */
     .slide-drawer {
       position: fixed;
       top: 0;
@@ -893,31 +720,10 @@
     }
 
     .slide-drawer.open { display: flex; }
+    .drawer-top { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .subtask-row { display: flex; align-items: center; gap: 8px; background: var(--bg-subtle); padding: 6px 9px; border-radius: var(--radius-xs); font-size: 12.5px; }
+    .subtask-row.done span { text-decoration: line-through; color: var(--text-secondary); }
 
-    .drawer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .subtask-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-subtle);
-      padding: 6px 9px;
-      border-radius: var(--radius-xs);
-      font-size: 12.5px;
-    }
-
-    .subtask-row.done span {
-      text-decoration: line-through;
-      color: var(--text-secondary);
-    }
-
-    /* Calendar & CRS-Aligned Weekly Schedule */
     .cal-toolbar {
       display: flex;
       align-items: center;
@@ -938,19 +744,8 @@
       border: 1px solid var(--border);
     }
 
-    .seg-btn {
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: all 0.15s;
-    }
-
-    .seg-btn.active {
-      background: var(--accent);
-      color: var(--accent-contrast);
-    }
+    .seg-btn { padding: 5px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--text-secondary); transition: all 0.15s; }
+    .seg-btn.active { background: var(--accent); color: var(--accent-contrast); }
 
     .weekly-wrap {
       background: var(--bg-surface);
@@ -961,12 +756,7 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .crs-table {
-      width: 100%;
-      min-width: 780px;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
+    .crs-table { width: 100%; min-width: 780px; border-collapse: collapse; table-layout: fixed; }
 
     .crs-table th {
       padding: 9px 8px;
@@ -977,18 +767,8 @@
       text-align: center;
     }
 
-    .crs-table th:first-child {
-      width: 84px;
-      border-left: none;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: var(--text-muted);
-    }
-
-    .crs-table th.is-today {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .crs-table th:first-child { width: 84px; border-left: none; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-muted); }
+    .crs-table th.is-today { background: var(--accent-soft); color: var(--accent); }
 
     .crs-table td {
       border-bottom: 1px solid var(--border);
@@ -1012,26 +792,7 @@
       vertical-align: middle;
     }
 
-    .crs-due-row td {
-      background: var(--bg-elevated);
-      height: auto;
-    }
-
-    .crs-table td:first-child {
-      border-left: none;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-align: right;
-      padding-right: 8px;
-      background: rgba(0, 0, 0, 0.08);
-      white-space: nowrap;
-    }
-
-    .crs-due-row td {
-      background: var(--bg-elevated);
-    }
+    .crs-due-row td { background: var(--bg-elevated); height: auto; }
 
     .deadline-chip {
       font-size: 11px;
@@ -1048,11 +809,7 @@
       margin-bottom: 3px;
     }
 
-    .deadline-chip.is-exam {
-      background: var(--exam-soft);
-      color: var(--exam-color);
-      border-left-color: var(--exam-color);
-    }
+    .deadline-chip.is-exam { background: var(--exam-soft); color: var(--exam-color); border-left-color: var(--exam-color); }
 
     .crs-slot-card {
       border-radius: 7px;
@@ -1068,51 +825,13 @@
       overflow: hidden;
     }
 
-    .crs-slot-card.is-spanning {
-      position: absolute;
-      top: 2px;
-      bottom: 2px;
-      z-index: 2;
-    }
+    .crs-slot-card.is-spanning { position: absolute; top: 2px; bottom: 2px; z-index: 2; height: 100%; min-height: 54px; }
+    .crs-slot-card:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .crs-slot-title { font-weight: 700; font-size: 12px; color: var(--slot-text, var(--text-primary)); line-height: 1.25; }
+    .crs-slot-meta { font-size: 10.5px; color: var(--slot-sub, var(--text-secondary)); margin-top: 2px; }
 
-    .crs-slot-card:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    .crs-slot-card.is-spanning {
-      height: 100%;
-      min-height: 54px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    .crs-slot-title {
-      font-weight: 700;
-      font-size: 12px;
-      color: var(--slot-text, var(--text-primary));
-      line-height: 1.25;
-    }
-
-    .crs-slot-meta {
-      font-size: 10.5px;
-      color: var(--slot-sub, var(--text-secondary));
-      margin-top: 2px;
-    }
-
-    .cal-bottom-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 14px;
-    }
-
-    .monthly-split {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
+    .cal-bottom-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+    .monthly-split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
 
     .month-card, .panel-box {
       background: var(--bg-surface);
@@ -1124,26 +843,9 @@
       gap: 10px;
     }
 
-    .panel-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .month-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      margin-top: 6px;
-    }
-
-    .m-weekday {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      padding-bottom: 4px;
-    }
+    .panel-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; }
+    .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 6px; }
+    .m-weekday { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-secondary); padding-bottom: 4px; }
 
     .m-day {
       aspect-ratio: 1.15;
@@ -1164,25 +866,10 @@
     .m-day.empty { background: transparent; cursor: default; }
     .m-day.today { border-color: var(--accent); color: var(--accent); }
     .m-day.selected { background: var(--accent); color: var(--accent-contrast); }
+    .m-dots { display: flex; gap: 3px; }
+    .m-dot { width: 5px; height: 5px; border-radius: 50%; }
 
-    .m-dots {
-      display: flex;
-      gap: 3px;
-    }
-
-    .m-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-    }
-
-    /* Timer View Layout */
-    .timer-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-      align-items: start;
-    }
+    .timer-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
 
     .timer-card {
       background: var(--bg-surface);
@@ -1197,12 +884,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .preset-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 
     .preset-pill {
       padding: 5px 11px;
@@ -1214,11 +896,7 @@
       color: var(--text-secondary);
     }
 
-    .preset-pill.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .preset-pill.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
     .big-clock {
       font-family: 'JetBrains Mono', monospace;
@@ -1230,12 +908,7 @@
       margin: 2px 0;
     }
 
-    .timer-controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .timer-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     .focus-complete-banner {
       width: 100%;
@@ -1254,15 +927,8 @@
       font-weight: 600;
     }
 
-    .focus-complete-banner.show {
-      display: flex;
-    }
-
-    .timer-side-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .focus-complete-banner.show { display: flex; }
+    .timer-side-stack { display: flex; flex-direction: column; gap: 14px; }
 
     .quick-task-pick {
       display: flex;
@@ -1277,99 +943,20 @@
       cursor: pointer;
     }
 
-    .quick-task-pick:hover {
-      border-color: var(--accent);
-    }
+    .quick-task-pick:hover { border-color: var(--accent); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .kpi-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px; }
+    .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 25px; font-weight: 700; color: var(--accent); }
+    .kpi-lbl { font-size: 12px; color: var(--text-secondary); font-weight: 600; margin-top: 2px; }
+    .analytics-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .bar-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 135px; padding-top: 18px; gap: 8px; }
+    .bar-item { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; }
+    .bar-stick { width: 100%; max-width: 30px; background: var(--accent); border-radius: 5px 5px 2px 2px; min-height: 4px; transition: height 0.3s ease; }
+    .prog-row { display: flex; flex-direction: column; gap: 4px; }
+    .prog-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+    .prog-track { height: 8px; background: var(--bg-subtle); border-radius: var(--radius-pill); overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--accent); border-radius: var(--radius-pill); }
 
-    /* Analytics View */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-    }
-
-    .kpi-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 15px;
-    }
-
-    .kpi-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 25px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .kpi-lbl {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .analytics-two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .bar-chart {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      height: 135px;
-      padding-top: 18px;
-      gap: 8px;
-    }
-
-    .bar-item {
-      flex: 1;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 5px;
-    }
-
-    .bar-stick {
-      width: 100%;
-      max-width: 30px;
-      background: var(--accent);
-      border-radius: 5px 5px 2px 2px;
-      min-height: 4px;
-      transition: height 0.3s ease;
-    }
-
-    .prog-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .prog-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    .prog-track {
-      height: 8px;
-      background: var(--bg-subtle);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-    }
-
-    .prog-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: var(--radius-pill);
-    }
-
-    /* Modals & Toast */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1396,42 +983,12 @@
       gap: 12px;
     }
 
-    .day-checks {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .day-checks { display: flex; gap: 6px; flex-wrap: wrap; }
+    .day-chip { padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-subtle); font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+    .day-chip.selected { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
 
-    .day-chip {
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .day-chip.selected {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-contrast);
-    }
-
-    /* Compact Underlined Digit Time Field & Expand-on-Interaction Picker */
-    .alarm-time-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      position: relative;
-    }
-
-    .alarm-time-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
+    .alarm-time-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
+    .alarm-time-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 
     .compact-time-field {
       display: flex;
@@ -1447,17 +1004,8 @@
       transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
     }
 
-    .compact-time-field.expanded {
-      border-color: var(--accent);
-      background: var(--bg-elevated);
-      box-shadow: 0 0 0 2px var(--accent-soft);
-    }
-
-    .time-slot-pair {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
+    .compact-time-field.expanded { border-color: var(--accent); background: var(--bg-elevated); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .time-slot-pair { display: inline-flex; align-items: center; gap: 3px; }
 
     .time-digit-input {
       width: 16px;
@@ -1474,31 +1022,11 @@
       padding: 0;
       outline: none;
       caret-color: var(--accent);
-      transition: border-color var(--transition), color var(--transition);
     }
 
-    .time-digit-input:focus {
-      border-bottom-width: 2px;
-      border-bottom-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .time-colon-sep {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--text-secondary);
-      padding: 0 1px;
-      user-select: none;
-    }
-
-    .time-pipe-sep {
-      width: 1px;
-      height: 16px;
-      background: var(--border-strong);
-      margin: 0 3px;
-      user-select: none;
-    }
+    .time-digit-input:focus { border-bottom-width: 2px; border-bottom-color: var(--accent); color: var(--accent); }
+    .time-colon-sep { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; color: var(--text-secondary); padding: 0 1px; user-select: none; }
+    .time-pipe-sep { width: 1px; height: 16px; background: var(--border-strong); margin: 0 3px; user-select: none; }
 
     .time-ampm-input {
       width: 30px;
@@ -1515,13 +1043,9 @@
       padding: 0;
       outline: none;
       text-transform: uppercase;
-      transition: border-color var(--transition);
     }
 
-    .time-ampm-input:focus {
-      border-bottom-width: 2px;
-      border-bottom-color: var(--accent);
-    }
+    .time-ampm-input:focus { border-bottom-width: 2px; border-bottom-color: var(--accent); }
 
     .alarm-wheel-box {
       display: none;
@@ -1534,9 +1058,7 @@
       position: relative;
     }
 
-    .alarm-wheel-box.expanded {
-      display: grid;
-    }
+    .alarm-wheel-box.expanded { display: grid; }
 
     .alarm-drum {
       height: 84px;
@@ -1550,9 +1072,7 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .alarm-drum::-webkit-scrollbar {
-      display: none;
-    }
+    .alarm-drum::-webkit-scrollbar { display: none; }
 
     .alarm-drum-item {
       height: 32px;
@@ -1567,7 +1087,6 @@
       color: var(--text-muted);
       scroll-snap-align: center;
       border-radius: 6px;
-      transition: color 0.12s ease, background 0.12s ease, transform 0.12s ease;
     }
 
     .alarm-drum-item.selected {
@@ -1577,24 +1096,8 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
     }
 
-    .extra-slot-card {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .extra-slot-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
+    .extra-slot-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .extra-slot-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
 
     .plus-slot-btn {
       width: 32px;
@@ -1610,14 +1113,9 @@
       align-items: center;
       justify-content: center;
       align-self: flex-start;
-      transition: all var(--transition);
     }
 
-    .plus-slot-btn:hover {
-      border-color: var(--accent);
-      background: var(--bg-hover);
-      color: var(--accent);
-    }
+    .plus-slot-btn:hover { border-color: var(--accent); background: var(--bg-hover); color: var(--accent); }
 
     .toast-box {
       position: fixed;
@@ -1646,7 +1144,6 @@
       font-size: 12.5px;
     }
 
-    /* Completion pulse edge glow (~3s total) using active accent */
     .green-flash-overlay {
       position: fixed;
       inset: 0;
@@ -1656,144 +1153,45 @@
       box-shadow:
         inset 0 0 90px 18px var(--flash-edge-strong),
         inset 0 0 28px 4px var(--flash-edge-core);
-      background: radial-gradient(
-        circle at center,
-        rgba(0, 0, 0, 0) 56%,
-        var(--flash-radial) 100%
-      );
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0) 56%, var(--flash-radial) 100%);
     }
 
-    .green-flash-overlay.flash-active {
-      animation: gentleAccentPulse3x 1s ease-in-out 3;
-    }
+    .green-flash-overlay.flash-active { animation: gentleAccentPulse3x 1s ease-in-out 3; }
 
     @keyframes gentleAccentPulse3x {
-      0% {
-        opacity: 0;
-      }
-      45% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-      }
+      0% { opacity: 0; }
+      45% { opacity: 1; }
+      100% { opacity: 0; }
     }
 
-    /* Tablet & Adaptive Breakpoint (<= 960px) */
     @media (max-width: 960px) {
-      .studio-header {
-        padding: 10px 16px;
-        gap: 10px;
-      }
-      .studio-nav {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        overflow-x: auto;
-      }
-      .nav-tab {
-        flex: 1;
-        justify-content: center;
-      }
-      .tasks-bento, .timer-layout, .cal-bottom-grid, .monthly-split, .analytics-two-col {
-        grid-template-columns: 1fr;
-      }
-      .subject-list {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 4px;
-      }
-      .subject-item {
-        flex-shrink: 0;
-      }
+      .studio-header { padding: 10px 16px; gap: 10px; }
+      .studio-nav { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; }
+      .nav-tab { flex: 1; justify-content: center; }
+      .tasks-bento, .timer-layout, .cal-bottom-grid, .monthly-split, .analytics-two-col { grid-template-columns: 1fr; }
+      .subject-list { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+      .subject-item { flex-shrink: 0; }
     }
 
-    /* Mobile Breakpoint (<= 680px) */
     @media (max-width: 680px) {
-      html, body {
-        height: auto;
-        min-height: 100dvh;
-        overflow-x: hidden;
-        overflow-y: auto;
-      }
-      .studio-shell {
-        height: auto;
-        min-height: 100dvh;
-        overflow: visible;
-      }
-      .studio-header {
-        position: sticky;
-        top: 0;
-        z-index: 40;
-        padding: 10px 12px;
-        gap: 8px;
-      }
-      .studio-brand {
-        flex: 1;
-        min-width: 0;
-      }
-      .brand-name {
-        font-size: 15.5px;
-      }
-      .brand-date {
-        font-size: 10.5px;
-      }
-      .studio-actions {
-        width: 100%;
-        justify-content: space-between;
-        gap: 6px;
-      }
-      .search-box {
-        flex: 1;
-        min-width: 0;
-        width: auto;
-        padding: 6px 10px;
-      }
-      .palette-picker {
-        padding: 5px 7px;
-        gap: 4px;
-        flex-shrink: 0;
-      }
-      .theme-dot-btn {
-        width: 14px;
-        height: 14px;
-      }
-      .icon-action-btn {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-      }
-      .auth-pill-btn {
-        height: 34px;
-        padding: 0 9px;
-        font-size: 11px;
-        flex-shrink: 0;
-      }
-      .studio-nav {
-        padding: 3px;
-        gap: 3px;
-      }
-      .nav-tab {
-        padding: 7px 9px;
-        font-size: 11.5px;
-        gap: 4px;
-      }
-      .studio-body {
-        overflow: visible;
-        padding: 12px 12px calc(76px + env(safe-area-inset-bottom));
-      }
-      .subject-rail {
-        padding: 10px;
-      }
-      .capture-deck {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        padding: 10px;
-      }
-      .capture-prefix {
-        display: none;
-      }
+      html, body { height: auto; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; }
+      .studio-shell { height: auto; min-height: 100dvh; overflow: visible; }
+      .studio-header { position: sticky; top: 0; z-index: 40; padding: 10px 12px; gap: 8px; }
+      .studio-brand { flex: 1; min-width: 0; }
+      .brand-name { font-size: 15.5px; }
+      .brand-date { font-size: 10.5px; }
+      .studio-actions { width: 100%; justify-content: space-between; gap: 6px; }
+      .search-box { flex: 1; min-width: 0; width: auto; padding: 6px 10px; }
+      .palette-picker { padding: 5px 7px; gap: 4px; flex-shrink: 0; }
+      .theme-dot-btn { width: 14px; height: 14px; }
+      .icon-action-btn { width: 34px; height: 34px; flex-shrink: 0; }
+      .auth-pill-btn { height: 34px; padding: 0 9px; font-size: 11px; flex-shrink: 0; }
+      .studio-nav { padding: 3px; gap: 3px; }
+      .nav-tab { padding: 7px 9px; font-size: 11.5px; gap: 4px; }
+      .studio-body { overflow: visible; padding: 12px 12px calc(76px + env(safe-area-inset-bottom)); }
+      .subject-rail { padding: 10px; }
+      .capture-deck { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
+      .capture-prefix { display: none; }
       .capture-deck input[type="text"] {
         grid-column: 1 / -1;
         width: 100%;
@@ -1804,120 +1202,36 @@
         padding: 8px 10px;
         font-size: 14px;
       }
-      .deck-select, .deck-date {
-        width: 100%;
-        min-width: 0;
-        padding: 8px;
-        font-size: 12.5px;
-      }
-      #qa-submit {
-        grid-column: 1 / -1;
-        width: 100%;
-        justify-content: center;
-        padding: 9px 12px;
-      }
-      .task-row {
-        padding: 10px 11px;
-        align-items: flex-start;
-      }
-      .chk-btn {
-        width: 21px;
-        height: 21px;
-        margin-top: 1px;
-      }
-      .task-name {
-        white-space: normal;
-        word-break: break-word;
-      }
-      .cal-toolbar {
-        padding: 10px;
-        gap: 8px;
-      }
-      .cal-toolbar .segmented-group {
-        width: 100%;
-        display: flex;
-      }
-      .cal-toolbar .seg-btn {
-        flex: 1;
-        text-align: center;
-        padding: 6px 6px;
-        font-size: 11.5px;
-      }
-      .cal-toolbar > div:last-child {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-      .cal-toolbar > div:last-child button {
-        justify-content: center;
-        width: 100%;
-      }
-      .weekly-wrap {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: auto;
-      }
-      .crs-table {
-        min-width: 620px;
-      }
-      .crs-table th:first-child,
-      .crs-table td:first-child {
-        position: sticky;
-        left: 0;
-        z-index: 2;
-        background: var(--bg-subtle);
-      }
-      .month-card, .panel-box {
-        padding: 12px;
-      }
-      .month-grid {
-        gap: 3px;
-      }
-      .m-day {
-        aspect-ratio: 1;
-        font-size: 11.5px;
-      }
-      .timer-card {
-        padding: 20px 14px;
-      }
-      .big-clock {
-        font-size: 40px;
-      }
-      .timer-controls {
-        width: 100%;
-      }
-      .timer-controls button {
-        flex: 1;
-        justify-content: center;
-      }
-      .kpi-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-      .kpi-box {
-        padding: 12px;
-      }
-      .kpi-num {
-        font-size: 21px;
-      }
-      .slide-drawer {
-        max-width: 100%;
-        padding: 16px 14px;
-      }
-      .modal-card {
-        padding: 16px 14px;
-        max-height: 90dvh;
-        overflow-y: auto;
-      }
+      .deck-select, .deck-date { width: 100%; min-width: 0; padding: 8px; font-size: 12.5px; }
+      #qa-submit { grid-column: 1 / -1; width: 100%; justify-content: center; padding: 9px 12px; }
+      .task-row { padding: 10px 11px; align-items: flex-start; }
+      .chk-btn { width: 21px; height: 21px; margin-top: 1px; }
+      .task-name { white-space: normal; word-break: break-word; }
+      .cal-toolbar { padding: 10px; gap: 8px; }
+      .cal-toolbar .segmented-group { width: 100%; display: flex; }
+      .cal-toolbar .seg-btn { flex: 1; text-align: center; padding: 6px 6px; font-size: 11.5px; }
+      .cal-toolbar > div:last-child { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .cal-toolbar > div:last-child button { justify-content: center; width: 100%; }
+      .weekly-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+      .crs-table { min-width: 620px; }
+      .crs-table th:first-child, .crs-table td:first-child { position: sticky; left: 0; z-index: 2; background: var(--bg-subtle); }
+      .month-card, .panel-box { padding: 12px; }
+      .month-grid { gap: 3px; }
+      .m-day { aspect-ratio: 1; font-size: 11.5px; }
+      .timer-card { padding: 20px 14px; }
+      .big-clock { font-size: 40px; }
+      .timer-controls { width: 100%; }
+      .timer-controls button { flex: 1; justify-content: center; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .kpi-box { padding: 12px; }
+      .kpi-num { font-size: 21px; }
+      .slide-drawer { max-width: 100%; padding: 16px 14px; }
+      .modal-card { padding: 16px 14px; max-height: 90dvh; overflow-y: auto; }
     }
   </style>
 </head>
 <body>
   <div class="studio-shell">
-    <!-- =====================================================================
-         UNIFIED TOP STUDIO HEADER
-         ===================================================================== -->
     <header class="studio-header">
       <div class="studio-brand">
         <div class="brand-emblem" aria-hidden="true">
@@ -1972,11 +1286,7 @@
       </div>
     </header>
 
-    <!-- =====================================================================
-         SCROLLABLE STUDIO WORKSPACE
-         ===================================================================== -->
     <main class="studio-body">
-      <!-- VIEW 1: TASKS (TWO-COLUMN SUBJECT RAIL + LEDGER FEED) -->
       <section id="view-tasks" class="view-panel active">
         <div class="tasks-bento">
           <aside class="subject-rail">
@@ -2006,7 +1316,6 @@
         </div>
       </section>
 
-      <!-- VIEW 2: CALENDAR & CRS-ALIGNED CLASS SCHEDULE -->
       <section id="view-calendar" class="view-panel">
         <div class="cal-toolbar">
           <div class="segmented-group" id="cal-layer-filter">
@@ -2058,7 +1367,6 @@
         </div>
       </section>
 
-      <!-- VIEW 3: TIMER -->
       <section id="view-focus" class="view-panel">
         <div class="timer-layout">
           <div class="timer-card">
@@ -2110,7 +1418,6 @@
         </div>
       </section>
 
-      <!-- VIEW 4: ANALYTICS -->
       <section id="view-analytics" class="view-panel">
         <div class="kpi-grid">
           <div class="kpi-box">
@@ -2151,7 +1458,6 @@
     </main>
   </div>
 
-  <!-- Slide-Over Task Detail Drawer -->
   <aside id="task-drawer" class="slide-drawer">
     <div class="drawer-top">
       <strong style="font-size:12px;color:var(--text-secondary);">TASK DETAILS</strong>
@@ -2211,7 +1517,6 @@
     </button>
   </aside>
 
-  <!-- Modal: Add / Edit Recurring Class -->
   <div id="class-modal" class="modal-overlay">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -2282,7 +1587,6 @@
       </div>
 
       <div id="cm-extra-slots" style="display:flex;flex-direction:column;gap:8px;"></div>
-
       <button type="button" id="cm-add-slot" class="plus-slot-btn" title="Add time slot" aria-label="Add time slot">+</button>
 
       <div>
@@ -2306,7 +1610,6 @@
     </div>
   </div>
 
-  <!-- Modal: Add Deadline / Exam -->
   <div id="deadline-modal" class="modal-overlay">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -2327,7 +1630,6 @@
     </div>
   </div>
 
-  <!-- Modal: New Subject -->
   <div id="cat-modal" class="modal-overlay">
     <div class="modal-card">
       <strong style="font-family:'Plus Jakarta Sans';font-size:15px;">New Subject</strong>
@@ -2339,7 +1641,6 @@
     </div>
   </div>
 
-  <!-- Modal: Export / Import Backup & Reset Sample Data -->
   <div id="backup-modal" class="modal-overlay">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -2361,7 +1662,6 @@
     </div>
   </div>
 
-  <!-- Modal: Student Session -->
   <div id="session-modal" class="modal-overlay">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -2373,24 +1673,23 @@
       </p>
       <input id="sm-email-input" type="email" class="field-input" placeholder="student@university.edu" />
       <div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px;">
-        <button id="sm-signout" type="button" class="btn-ghost" style="color:var(--exam-color);display:none;">Log Out</button>
+        <button id="sm-signout" type="button" class="btn-ghost" style="color:var(--exam-color);">Log Out to Sign In</button>
         <button id="sm-signin" type="button" class="btn-primary" style="margin-left:auto;">Save Session</button>
       </div>
     </div>
   </div>
 
   <div id="toast" class="toast-box"></div>
-
-  <!-- Gentle 3-Pulse Accent Screen Glow Overlay -->
   <div id="green-flash-overlay" class="green-flash-overlay" aria-hidden="true"></div>
 
   <script>
     const STORAGE_KEY = 'chadmode_v1';
     const CLEAN_INIT_KEY = 'chadmode_clean_v1_initialized';
     const SESSION_EMAIL_KEY = 'chadmode_user_email';
+    const AUTH_MODE_KEY = 'chadmode_auth_mode';
+    const LOGIN_PAGE_URL = './index.html';
     const SUBJECT_COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#a855f7', '#ec4899', '#06b6d4'];
 
-    // Returns YYYY-MM-DD shifted by `days` from local today
     function dateOffsetStr(days = 0) {
       const d = new Date();
       d.setDate(d.getDate() + days);
@@ -2400,7 +1699,6 @@
       return `${y}-${m}-${day}`;
     }
 
-    // Formats YYYY-MM-DD into relative or short month-day label
     function formatShortDate(dateStr) {
       if (!dateStr) return 'No date';
       const today = dateOffsetStr(0);
@@ -2414,7 +1712,6 @@
       return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
 
-    // Formats 24-hour HH:MM into 12-hour h:MM AM/PM for schedule labels
     function formatTime12(hhmm) {
       if (!hhmm || !hhmm.includes(':')) return hhmm || '';
       const [hRaw, mRaw] = hhmm.split(':').map(Number);
@@ -2425,7 +1722,6 @@
       return `${hr12}:${String(mRaw).padStart(2, '0')} ${ampm}`;
     }
 
-    // Converts a hex color into rgba string with given alpha
     function hexToRgba(hex, alpha) {
       const clean = (hex || '#10b981').replace('#', '').trim();
       const full = clean.length === 3
@@ -2439,7 +1735,6 @@
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
-    // Builds readable class block styling tokens adapted to current light/dark mode
     function getClassBlockStyle(color) {
       const baseColor = color || '#10b981';
       const isLight = state.mode === 'light';
@@ -2452,7 +1747,6 @@
       };
     }
 
-    // Escapes HTML special characters for safe string interpolation
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -2462,7 +1756,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Expands or collapses the wheel picker when interacting with a time group
     function setTimePickerExpanded(prefix, expanded) {
       const wheel = document.getElementById(`${prefix}-wheel`);
       const compact = document.getElementById(`${prefix}-compact`);
@@ -2470,7 +1763,6 @@
       if (compact) compact.classList.toggle('expanded', !!expanded);
     }
 
-    // Reads the 4 underlined digit slots + AM/PM slot and normalizes to HH:MM
     function readCompactSlotsTo24(prefix) {
       const h1 = (document.getElementById(`${prefix}-h1`)?.value || '0').replace(/\D/g, '');
       const h2 = (document.getElementById(`${prefix}-h2`)?.value || '0').replace(/\D/g, '');
@@ -2480,7 +1772,7 @@
 
       if (!h1 && !h2 && !m1 && !m2) return null;
 
-      let hr12 = Number(`${h1 || '0'}${h2 || '0'}`);
+      const hr12 = Number(`${h1 || '0'}${h2 || '0'}`);
       const mm = Number(`${m1 || '0'}${m2 || '0'}`);
       if (!Number.isFinite(hr12) || !Number.isFinite(mm) || hr12 < 1 || hr12 > 12 || mm < 0 || mm > 59) {
         return null;
@@ -2496,7 +1788,6 @@
       return `${String(hr24).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
     }
 
-    // Writes hour, minute, and AM/PM into the compact underlined slots
     function writeCompactSlots(prefix, hr12, minStr, ampm) {
       const hrPadded = String(hr12).padStart(2, '0');
       const minPadded = String(minStr).padStart(2, '0');
@@ -2512,7 +1803,6 @@
       if (apEl) apEl.value = ampm;
     }
 
-    // Builds markup for a full start + end time picker block matching the main controls
     function buildTimeGroupMarkup(prefix, labelText, ariaPrefix) {
       return `
         <div class="alarm-time-group" data-time-prefix="${escapeHtml(prefix)}">
@@ -2541,17 +1831,13 @@
       `;
     }
 
-    // Wires a single time picker prefix (compact underlined digit slots + wheel drums)
     function wireSingleTimePicker(prefix) {
       const hours = Array.from({ length: 12 }, (_, i) => ({ val: String(i + 1), label: String(i + 1) }));
       const mins = Array.from({ length: 60 }, (_, i) => {
         const m = String(i).padStart(2, '0');
         return { val: m, label: m };
       });
-      const ampms = [
-        { val: 'AM', label: 'AM' },
-        { val: 'PM', label: 'PM' }
-      ];
+      const ampms = [{ val: 'AM', label: 'AM' }, { val: 'PM', label: 'PM' }];
 
       const setupDrum = (part, items) => {
         const drum = document.getElementById(`${prefix}-${part}-drum`);
@@ -2567,16 +1853,11 @@
           if (!matched) return;
           drum.dataset.value = matched.dataset.val;
           btns.forEach(b => b.classList.toggle('selected', b === matched));
-          const itemHeight = 32;
           const idx = btns.indexOf(matched);
-          drum.scrollTo({
-            top: idx * itemHeight,
-            behavior: smooth ? 'smooth' : 'auto'
-          });
+          drum.scrollTo({ top: idx * 32, behavior: smooth ? 'smooth' : 'auto' });
         };
 
         drum._syncValue = syncDrumSelection;
-
         drum.querySelectorAll('.alarm-drum-item').forEach(btn => {
           btn.onclick = () => {
             syncDrumSelection(btn.dataset.val, true);
@@ -2587,9 +1868,8 @@
         drum.addEventListener('scroll', () => {
           clearTimeout(drum._scrollTimer);
           drum._scrollTimer = setTimeout(() => {
-            const itemHeight = 32;
             const btns = Array.from(drum.querySelectorAll('.alarm-drum-item'));
-            const idx = Math.max(0, Math.min(btns.length - 1, Math.round(drum.scrollTop / itemHeight)));
+            const idx = Math.max(0, Math.min(btns.length - 1, Math.round(drum.scrollTop / 32)));
             const chosen = btns[idx];
             if (chosen) {
               drum.dataset.value = chosen.dataset.val;
@@ -2623,13 +1903,7 @@
         el.addEventListener('input', () => {
           if (id.endsWith('-ampm')) {
             const cleaned = el.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 2);
-            if (cleaned === 'A') {
-              el.value = 'AM';
-            } else if (cleaned === 'P') {
-              el.value = 'PM';
-            } else {
-              el.value = cleaned;
-            }
+            el.value = cleaned === 'A' ? 'AM' : (cleaned === 'P' ? 'PM' : cleaned);
             if (el.value === 'AM' || el.value === 'PM') {
               const ampmDrum = document.getElementById(`${prefix}-ampm-drum`);
               if (ampmDrum && ampmDrum._syncValue) ampmDrum._syncValue(el.value, true);
@@ -2637,9 +1911,7 @@
             return;
           }
 
-          const digitsOnly = el.value.replace(/\D/g, '');
-          el.value = digitsOnly.slice(-1);
-
+          el.value = el.value.replace(/\D/g, '').slice(-1);
           if (el.value && idx < digitOrder.length - 1) {
             const nextEl = document.getElementById(digitOrder[idx + 1]);
             if (nextEl) {
@@ -2672,12 +1944,8 @@
       });
     }
 
-    // Populates hour, minute, and AM/PM alarm drums and wires compact digit typing
     function populateAlarmDrums() {
-      const prefixes = ['cm-start', 'cm-end'];
-      prefixes.forEach(prefix => wireSingleTimePicker(prefix));
-
-      // Collapse expanded time wheels when clicking outside any time group
+      ['cm-start', 'cm-end'].forEach(prefix => wireSingleTimePicker(prefix));
       document.addEventListener('click', e => {
         if (!e.target.closest('.alarm-time-group')) {
           document.querySelectorAll('.alarm-time-group[data-time-prefix]').forEach(g => {
@@ -2687,7 +1955,6 @@
       });
     }
 
-    // Sets compact underlined slots and alarm drums from a 24-hour HH:MM string
     function set12HourPicker(prefix, hhmm) {
       const [hRaw, mRaw] = (hhmm || '08:00').split(':').map(Number);
       const h = Number.isFinite(hRaw) ? hRaw : 8;
@@ -2703,11 +1970,9 @@
       if (hrDrum && hrDrum._syncValue) hrDrum._syncValue(String(hr12), false);
       if (minDrum && minDrum._syncValue) minDrum._syncValue(String(m).padStart(2, '0'), false);
       if (ampmDrum && ampmDrum._syncValue) ampmDrum._syncValue(ampm, false);
-
       writeCompactSlots(prefix, hr12, String(m).padStart(2, '0'), ampm);
     }
 
-    // Syncs compact underlined slots to match current alarm drum values
     function syncCompactFromWheel(prefix) {
       const hr = Number(document.getElementById(`${prefix}-hr-drum`).dataset.value) || 8;
       const min = document.getElementById(`${prefix}-min-drum`).dataset.value || '00';
@@ -2715,11 +1980,9 @@
       writeCompactSlots(prefix, hr, min, ampm);
     }
 
-    // Reads active compact digit slots (falling back to alarm wheel) into HH:MM
     function read12HourPicker(prefix) {
       const fromSlots = readCompactSlotsTo24(prefix);
       if (fromSlots) return fromSlots;
-
       let hr12 = Number(document.getElementById(`${prefix}-hr-drum`).dataset.value) || 12;
       const min = document.getElementById(`${prefix}-min-drum`).dataset.value || '00';
       const ampm = document.getElementById(`${prefix}-ampm-drum`).dataset.value || 'AM';
@@ -2731,52 +1994,6 @@
       return `${String(hr12).padStart(2, '0')}:${min}`;
     }
 
-    // Parses flexible typed time strings (like 1:00 PM, 13:00, 1p, 100p) into 24-hour HH:MM
-    function parseFlexibleTimeTo24(raw) {
-      if (!raw) return null;
-      const s = String(raw).trim().toUpperCase();
-      if (!s) return null;
-
-      // 24-hour format e.g. 13:00 or 8:30
-      const m24 = s.match(/^(\d{1,2}):(\d{2})$/);
-      if (m24 && !/[AP]/.test(s)) {
-        const hh = Number(m24[1]);
-        const mm = Number(m24[2]);
-        if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
-          return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
-        }
-        return null;
-      }
-
-      // 12-hour format with AM/PM or A/P (e.g. 1:00 PM, 1PM, 130p, 830a)
-      const m12 = s.match(/^(\d{1,4})(?::(\d{2}))?\s*(AM|PM|A|P)$/);
-      if (!m12) return null;
-
-      let digits = m12[1];
-      let hh = 0;
-      let mm = 0;
-
-      if (m12[2] !== undefined) {
-        hh = Number(digits);
-        mm = Number(m12[2]);
-      } else if (digits.length <= 2) {
-        hh = Number(digits);
-        mm = 0;
-      } else {
-        mm = Number(digits.slice(-2));
-        hh = Number(digits.slice(0, -2));
-      }
-
-      if (hh < 1 || hh > 12 || mm < 0 || mm > 59) return null;
-
-      const isPM = m12[3].startsWith('P');
-      let hr24 = hh;
-      if (!isPM && hr24 === 12) hr24 = 0;
-      if (isPM && hr24 !== 12) hr24 += 12;
-      return `${String(hr24).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
-    }
-
-    // Appends another pair of start and end time pickers matching the main controls
     function addExtraSlotRow(startHHMM = '13:00', endHHMM = '16:00') {
       const container = document.getElementById('cm-extra-slots');
       if (!container) return;
@@ -2816,7 +2033,6 @@
       setTimePickerExpanded(endPrefix, false);
     }
 
-    // Shows a temporary toast message in the corner
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -2825,7 +2041,6 @@
       el._t = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
-    // Plays a gentle 3-second harmonic chime using Web Audio API
     function playGentleChime3s() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2853,12 +2068,9 @@
             osc.stop(t0 + p.dur + 0.02);
           });
         });
-      } catch (e) {
-        // Ignore audio errors when autoplay/context is blocked
-      }
+      } catch (e) {}
     }
 
-    // Triggers a 3-pulse edge glow across the viewport (~3s total)
     function triggerGreenFlash3x() {
       const overlay = document.getElementById('green-flash-overlay');
       if (!overlay) return;
@@ -2866,12 +2078,9 @@
       void overlay.offsetWidth;
       overlay.classList.add('flash-active');
       clearTimeout(overlay._flashTimer);
-      overlay._flashTimer = setTimeout(() => {
-        overlay.classList.remove('flash-active');
-      }, 3050);
+      overlay._flashTimer = setTimeout(() => overlay.classList.remove('flash-active'), 3050);
     }
 
-    // Combines chime, edge glow, completion banner, and toast
     function triggerCompletionAlert(labelText) {
       playGentleChime3s();
       triggerGreenFlash3x();
@@ -2884,7 +2093,6 @@
       showToast(labelText || 'Session complete!');
     }
 
-    // Returns a clean blank-slate state with light theme as default
     function createSeedData() {
       const today = dateOffsetStr(0);
       return {
@@ -2910,7 +2118,6 @@
     let editingClassId = null;
     let collapsedGroups = { completed: false };
 
-    // Loads saved state from localStorage
     function loadState() {
       try {
         if (!localStorage.getItem(CLEAN_INIT_KEY)) {
@@ -2924,9 +2131,7 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           state = Object.assign(createSeedData(), parsed);
-          if (!Array.isArray(state.categories)) {
-            state.categories = [];
-          }
+          if (!Array.isArray(state.categories)) state.categories = [];
         } else {
           saveState();
         }
@@ -2935,30 +2140,38 @@
       }
     }
 
-    // Saves current application state to localStorage
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        // Ignore storage quota errors
-      }
+      } catch (e) {}
     }
 
-    // Updates the session button label based on local session state
     function updateSessionButton() {
       const btn = document.getElementById('btn-auth-session');
       if (!btn) return;
       const email = localStorage.getItem(SESSION_EMAIL_KEY);
-      if (email) {
+      const authMode = localStorage.getItem(AUTH_MODE_KEY);
+      if (email || authMode === 'google') {
         btn.textContent = 'Log Out';
-        btn.title = `Signed in as ${email} — Click to manage session`;
+        btn.title = email ? `Signed in as ${email} — Click to log out` : 'Signed in — Click to log out';
       } else {
         btn.textContent = 'Sign In';
-        btn.title = 'Guest mode — Click to set student session';
+        btn.title = 'Guest mode — Click to manage session or return to sign in';
       }
     }
 
-    // Applies light/dark mode and active accent palette to <html>
+    async function performLogoutAndRedirect() {
+      try {
+        if (typeof window.chadmodeFirebaseSignOut === 'function') {
+          await window.chadmodeFirebaseSignOut();
+        }
+      } catch (e) {}
+      localStorage.removeItem(SESSION_EMAIL_KEY);
+      localStorage.removeItem(AUTH_MODE_KEY);
+      updateSessionButton();
+      window.location.href = LOGIN_PAGE_URL;
+    }
+
     function applyMode() {
       document.documentElement.setAttribute('data-mode', state.mode);
       const validPalettes = ['emerald', 'blue', 'red', 'orange', 'black', 'pink', 'purple', 'cyan'];
@@ -2971,12 +2184,9 @@
       });
 
       document.getElementById('btn-theme-toggle').textContent = state.mode === 'dark' ? '☀️' : '🌙';
-      if (state.activeView === 'calendar') {
-        renderCalendarView();
-      }
+      if (state.activeView === 'calendar') renderCalendarView();
     }
 
-    // Switches between workspace tabs
     function switchView(view) {
       state.activeView = view;
       document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
@@ -2992,21 +2202,17 @@
       saveState();
     }
 
-    // Deletes a custom subject from the left subject rail
     function deleteSubject(subjName) {
       const idx = state.categories.indexOf(subjName);
       if (idx === -1) return;
       state.categories.splice(idx, 1);
-      if (state.activeCategory === subjName) {
-        state.activeCategory = 'All';
-      }
+      if (state.activeCategory === subjName) state.activeCategory = 'All';
       saveState();
       renderCategoryStrip();
       renderTasksList();
       showToast(`Removed subject "${subjName}"`);
     }
 
-    // Renders the subject rail and updates subject selects across modals/forms
     function renderCategoryStrip() {
       const strip = document.getElementById('cat-strip');
       const pendingTasks = state.tasks.filter(t => !t.completed);
@@ -3071,14 +2277,11 @@
       document.getElementById('dr-cat').innerHTML = catOpts;
       document.getElementById('dm-cat').innerHTML = catOpts;
 
-      if (state.categories.includes(state.activeCategory)) {
-        document.getElementById('qa-cat').value = state.activeCategory;
-      } else {
-        document.getElementById('qa-cat').value = fallbackSubj;
-      }
+      document.getElementById('qa-cat').value = state.categories.includes(state.activeCategory)
+        ? state.activeCategory
+        : fallbackSubj;
     }
 
-    // Renders tasks grouped into Overdue, Today, Upcoming, and Completed
     function renderTasksList() {
       const container = document.getElementById('task-sections');
       container.innerHTML = '';
@@ -3139,9 +2342,7 @@
               const row = document.createElement('div');
               row.className = `task-row ${t.completed ? 'done' : ''}`;
               const subjIdx = state.categories.indexOf(t.category);
-              if (subjIdx >= 0) {
-                row.style.borderLeftColor = SUBJECT_COLORS[subjIdx % SUBJECT_COLORS.length];
-              }
+              if (subjIdx >= 0) row.style.borderLeftColor = SUBJECT_COLORS[subjIdx % SUBJECT_COLORS.length];
               row.onclick = () => openTaskDrawer(t.id);
 
               const subTotal = (t.subtasks || []).length;
@@ -3189,7 +2390,6 @@
       });
     }
 
-    // Adds a task from the quick-capture bar
     function addQuickTask() {
       const input = document.getElementById('qa-title');
       const title = input.value.trim();
@@ -3217,20 +2417,17 @@
       showToast('Added to ' + chosenSubj);
     }
 
-    // Opens the slide-over task drawer
     function openTaskDrawer(id) {
       selectedTaskId = id;
       document.getElementById('task-drawer').classList.add('open');
       renderDrawer();
     }
 
-    // Closes the slide-over task drawer
     function closeTaskDrawer() {
       selectedTaskId = null;
       document.getElementById('task-drawer').classList.remove('open');
     }
 
-    // Populates task fields and sub-tasks in the drawer
     function renderDrawer() {
       const t = state.tasks.find(x => x.id === selectedTaskId);
       if (!t) { closeTaskDrawer(); return; }
@@ -3275,7 +2472,6 @@
       renderTasksList();
     };
 
-    // Renders weekly or monthly schedule view according to active toolbar controls
     function renderCalendarView() {
       document.querySelectorAll('#cal-layer-filter .seg-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.layer === state.calLayer);
@@ -3306,7 +2502,6 @@
       return h * 60 + m;
     }
 
-    // Renders the Mon–Sat CRS schedule table, class roster, and 7-day deadlines
     function renderWeeklyGrid() {
       const container = document.getElementById('weekly-container');
       const showClasses = state.calLayer === 'both' || state.calLayer === 'classes';
@@ -3356,7 +2551,6 @@
       });
       html += `</tr>`;
 
-      // Collect both start and end times as sorted rows in the TIME column
       const timeSet = new Set();
       state.classes.forEach(c => {
         if (c.start) timeSet.add(c.start);
@@ -3374,7 +2568,6 @@
           html += `<tr><td>${formatTime12(rowTime)}</td>`;
 
           days.forEach(d => {
-            // Classes active across [startMin, endMin) for this day
             const activeClasses = state.classes
               .filter(c => {
                 if (!c.days.includes(d.dow)) return false;
@@ -3396,7 +2589,6 @@
               const eMin = timeToMinutes(c.end);
               const effectiveEnd = eMin > sMin ? eMin : sMin + 60;
 
-              // Render the block on its starting row, extending down to the row right before endTime
               if (rowTime === c.start) {
                 let endRowIdx = timeRows.findIndex(t => timeToMinutes(t) >= effectiveEnd);
                 if (endRowIdx === -1) endRowIdx = timeRows.length;
@@ -3471,7 +2663,6 @@
       }
     }
 
-    // Renders the monthly calendar grid and selected date detail panel
     function renderMonthlyGrid() {
       const y = state.calYear;
       const m = state.calMonth;
@@ -3484,9 +2675,7 @@
       const wdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       let html = wdays.map(w => `<div class="m-weekday">${w}</div>`).join('');
 
-      for (let i = 0; i < first.getDay(); i++) {
-        html += `<div class="m-day empty"></div>`;
-      }
+      for (let i = 0; i < first.getDay(); i++) html += `<div class="m-day empty"></div>`;
 
       const todayStr = dateOffsetStr(0);
       const showClasses = state.calLayer === 'both' || state.calLayer === 'classes';
@@ -3503,9 +2692,7 @@
         const hasAssign = dayTasks.some(t => t.type !== 'Exam');
 
         let dots = '';
-        if (matchingDayClasses.length > 0) {
-          dots += `<span class="m-dot" style="background:${matchingDayClasses[0].color || 'var(--accent)'};"></span>`;
-        }
+        if (matchingDayClasses.length > 0) dots += `<span class="m-dot" style="background:${matchingDayClasses[0].color || 'var(--accent)'};"></span>`;
         if (hasAssign) dots += `<span class="m-dot" style="background:var(--assign-color);"></span>`;
         if (hasExam) dots += `<span class="m-dot" style="background:var(--exam-color);"></span>`;
 
@@ -3529,9 +2716,7 @@
       const matchingClasses = showClasses && selDow >= 1 && selDow <= 6
         ? state.classes.filter(c => c.days.includes(selDow))
         : [];
-      const matchingDeadlines = showDeadlines
-        ? state.tasks.filter(t => t.dueDate === selDate)
-        : [];
+      const matchingDeadlines = showDeadlines ? state.tasks.filter(t => t.dueDate === selDate) : [];
 
       if (matchingClasses.length === 0 && matchingDeadlines.length === 0) {
         sideList.innerHTML = `<div class="empty-msg">No classes or deadlines on this date.</div>`;
@@ -3568,7 +2753,6 @@
       renderMonthlyGrid();
     };
 
-    // Opens the modal for creating or editing a recurring class
     window.openClassModal = function(classId = null) {
       editingClassId = classId;
       const modal = document.getElementById('class-modal');
@@ -3604,7 +2788,6 @@
       modal.classList.add('open');
     };
 
-    // Timer state and controls
     let timerMode = 'pomodoro';
     let pomoSeconds = 25 * 60;
     let swSeconds = 0;
@@ -3639,9 +2822,7 @@
         `<option value="task:${t.id}">Task: ${escapeHtml(t.title)} (${escapeHtml(t.category)})</option>`
       ).join('');
       sel.innerHTML = catOptions + taskOptions;
-      if (prevVal && sel.querySelector(`option[value="${CSS.escape(prevVal)}"]`)) {
-        sel.value = prevVal;
-      }
+      if (prevVal && sel.querySelector(`option[value="${CSS.escape(prevVal)}"]`)) sel.value = prevVal;
 
       const todayStr = dateOffsetStr(0);
       const todayLogs = state.focusLogs.filter(l => l.date === todayStr);
@@ -3653,9 +2834,7 @@
         breakdownEl.innerHTML = `<div class="empty-msg">No focus sessions logged today yet.</div>`;
       } else {
         const totals = {};
-        todayLogs.forEach(l => {
-          totals[l.category] = (totals[l.category] || 0) + l.mins;
-        });
+        todayLogs.forEach(l => { totals[l.category] = (totals[l.category] || 0) + l.mins; });
         breakdownEl.innerHTML = Object.entries(totals).map(([subj, mins]) => `
           <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:6px 8px;border-radius:var(--radius-xs);background:var(--bg-subtle);">
             <span style="font-weight:600;">${escapeHtml(subj)}</span>
@@ -3701,11 +2880,7 @@
         if (t) category = t.category;
       }
 
-      state.focusLogs.push({
-        date: dateOffsetStr(0),
-        category,
-        mins
-      });
+      state.focusLogs.push({ date: dateOffsetStr(0), category, mins });
       saveState();
       renderTimerView();
       showToast(`✓ Logged ${mins} mins to ${category}`);
@@ -3718,7 +2893,6 @@
       document.getElementById('btn-timer-main').textContent = '▶ Start';
     }
 
-    // Renders analytics KPIs, 7-day focus bar chart, subject totals, and 7-day radar
     function renderAnalyticsView() {
       const todayStr = dateOffsetStr(0);
       const sevenDaysAgo = dateOffsetStr(-6);
@@ -3754,10 +2928,7 @@
         if (mins > maxMins) maxMins = mins;
         const d = new Date();
         d.setDate(d.getDate() - i);
-        bars.push({
-          day: d.toLocaleDateString('en-US', { weekday: 'short' }),
-          mins
-        });
+        bars.push({ day: d.toLocaleDateString('en-US', { weekday: 'short' }), mins });
       }
       chartEl.innerHTML = bars.map(b => {
         const pct = Math.max(4, Math.round((b.mins / maxMins) * 100));
@@ -3807,7 +2978,6 @@
       }
     }
 
-    // Event bindings
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.onclick = () => switchView(btn.dataset.view);
     });
@@ -3828,13 +2998,16 @@
     };
 
     document.getElementById('btn-auth-session').onclick = () => {
-      const modal = document.getElementById('session-modal');
       const email = localStorage.getItem(SESSION_EMAIL_KEY) || '';
-      document.getElementById('sm-email-input').value = email;
-      document.getElementById('sm-status-text').textContent = email
-        ? `Signed in locally as ${email}.`
-        : 'Currently browsing in Guest Mode. Enter an email to save a local student profile.';
-      document.getElementById('sm-signout').style.display = email ? 'inline-flex' : 'none';
+      const authMode = localStorage.getItem(AUTH_MODE_KEY) || '';
+      if (email || authMode === 'google') {
+        performLogoutAndRedirect();
+        return;
+      }
+      const modal = document.getElementById('session-modal');
+      document.getElementById('sm-email-input').value = '';
+      document.getElementById('sm-status-text').textContent =
+        'Currently browsing in Guest Mode. Enter an email to save a local profile, or click Log Out to return to the sign-in page.';
       modal.classList.add('open');
       document.getElementById('sm-email-input').focus();
     };
@@ -3850,16 +3023,14 @@
         return;
       }
       localStorage.setItem(SESSION_EMAIL_KEY, val);
+      localStorage.setItem(AUTH_MODE_KEY, 'local');
       updateSessionButton();
       document.getElementById('session-modal').classList.remove('open');
       showToast(`Signed in as ${val}`);
     };
 
     document.getElementById('sm-signout').onclick = () => {
-      localStorage.removeItem(SESSION_EMAIL_KEY);
-      updateSessionButton();
-      document.getElementById('session-modal').classList.remove('open');
-      showToast('Switched to Guest Mode');
+      performLogoutAndRedirect();
     };
 
     document.getElementById('search-input').oninput = e => {
@@ -4001,8 +3172,6 @@
         return;
       }
 
-      const start = parsedStart;
-      const end = parsedEnd;
       const color = document.getElementById('cm-color').value;
       const days = Array.from(document.querySelectorAll('#cm-days .day-chip.selected')).map(c => Number(c.dataset.day));
 
@@ -4015,10 +3184,8 @@
       const extraSlots = [];
       for (let i = 0; i < extraCards.length; i++) {
         const card = extraCards[i];
-        const sPrefix = card.dataset.startPrefix;
-        const ePrefix = card.dataset.endPrefix;
-        const s24 = readCompactSlotsTo24(sPrefix);
-        const e24 = readCompactSlotsTo24(ePrefix);
+        const s24 = readCompactSlotsTo24(card.dataset.startPrefix);
+        const e24 = readCompactSlotsTo24(card.dataset.endPrefix);
         if (!s24 || !e24) {
           showToast(`Enter a valid start and end time for slot #${i + 2}.`);
           return;
@@ -4028,7 +3195,7 @@
 
       if (editingClassId) {
         const c = state.classes.find(x => x.id === editingClassId);
-        if (c) Object.assign(c, { subject, room, start, end, color, days });
+        if (c) Object.assign(c, { subject, room, start: parsedStart, end: parsedEnd, color, days });
         extraSlots.forEach((slot, i) => {
           state.classes.push({
             id: 'c_' + (Date.now() + i + 1),
@@ -4042,10 +3209,7 @@
         });
       } else {
         const baseId = 'c_' + Date.now();
-        state.classes.push({
-          id: baseId,
-          subject, room, start, end, color, days
-        });
+        state.classes.push({ id: baseId, subject, room, start: parsedStart, end: parsedEnd, color, days });
         extraSlots.forEach((slot, i) => {
           state.classes.push({
             id: `${baseId}_${i + 1}`,
@@ -4225,7 +3389,6 @@
       showToast('Cleared to blank slate');
     };
 
-    // Initializes the workspace
     function initApp() {
       populateAlarmDrums();
       loadState();
@@ -4242,6 +3405,26 @@
     } else {
       initApp();
     }
+  </script>
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAWyfb4gR6jwDTyU2odi-1fPxQLrgi9ojA",
+      authDomain: "chadmode-726b4.firebaseapp.com",
+      projectId: "chadmode-726b4",
+      storageBucket: "chadmode-726b4.firebasestorage.app",
+      messagingSenderId: "867138267446",
+      appId: "1:867138267446:web:5d20bd6594fd3effd32b97"
+    };
+
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    window.chadmodeFirebaseSignOut = async () => {
+      await signOut(auth);
+    };
   </script>
 </body>
 </html>
