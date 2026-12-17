@@ -204,6 +204,81 @@
       --flash-radial: rgba(24, 24, 27, 0.11);
     }
 
+    [data-palette="pink"] {
+      --accent: #ec4899;
+      --accent-hover: #db2777;
+      --accent-dark: #be185d;
+      --accent-soft: rgba(236, 72, 153, 0.14);
+      --accent-border: rgba(236, 72, 153, 0.35);
+      --accent-contrast: #ffffff;
+      --accent-glow: rgba(236, 72, 153, 0.28);
+      --flash-edge-strong: rgba(236, 72, 153, 0.36);
+      --flash-edge-core: rgba(236, 72, 153, 0.50);
+      --flash-radial: rgba(236, 72, 153, 0.15);
+    }
+    [data-mode="light"][data-palette="pink"] {
+      --accent: #db2777;
+      --accent-hover: #be185d;
+      --accent-dark: #9d174d;
+      --accent-soft: rgba(219, 39, 119, 0.12);
+      --accent-border: rgba(219, 39, 119, 0.32);
+      --accent-contrast: #ffffff;
+      --accent-glow: rgba(219, 39, 119, 0.24);
+      --flash-edge-strong: rgba(219, 39, 119, 0.32);
+      --flash-edge-core: rgba(219, 39, 119, 0.45);
+      --flash-radial: rgba(219, 39, 119, 0.12);
+    }
+
+    [data-palette="purple"] {
+      --accent: #a855f7;
+      --accent-hover: #9333ea;
+      --accent-dark: #7e22ce;
+      --accent-soft: rgba(168, 85, 247, 0.14);
+      --accent-border: rgba(168, 85, 247, 0.35);
+      --accent-contrast: #ffffff;
+      --accent-glow: rgba(168, 85, 247, 0.28);
+      --flash-edge-strong: rgba(168, 85, 247, 0.36);
+      --flash-edge-core: rgba(168, 85, 247, 0.50);
+      --flash-radial: rgba(168, 85, 247, 0.15);
+    }
+    [data-mode="light"][data-palette="purple"] {
+      --accent: #9333ea;
+      --accent-hover: #7e22ce;
+      --accent-dark: #6b21a8;
+      --accent-soft: rgba(147, 51, 234, 0.12);
+      --accent-border: rgba(147, 51, 234, 0.32);
+      --accent-contrast: #ffffff;
+      --accent-glow: rgba(147, 51, 234, 0.24);
+      --flash-edge-strong: rgba(147, 51, 234, 0.32);
+      --flash-edge-core: rgba(147, 51, 234, 0.45);
+      --flash-radial: rgba(147, 51, 234, 0.12);
+    }
+
+    [data-palette="cyan"] {
+      --accent: #06b6d4;
+      --accent-hover: #0891b2;
+      --accent-dark: #0e7490;
+      --accent-soft: rgba(6, 182, 212, 0.14);
+      --accent-border: rgba(6, 182, 212, 0.35);
+      --accent-contrast: #041d24;
+      --accent-glow: rgba(6, 182, 212, 0.28);
+      --flash-edge-strong: rgba(6, 182, 212, 0.36);
+      --flash-edge-core: rgba(6, 182, 212, 0.50);
+      --flash-radial: rgba(6, 182, 212, 0.15);
+    }
+    [data-mode="light"][data-palette="cyan"] {
+      --accent: #0891b2;
+      --accent-hover: #0e7490;
+      --accent-dark: #155e75;
+      --accent-soft: rgba(8, 145, 178, 0.12);
+      --accent-border: rgba(8, 145, 178, 0.32);
+      --accent-contrast: #ffffff;
+      --accent-glow: rgba(8, 145, 178, 0.24);
+      --flash-edge-strong: rgba(8, 145, 178, 0.32);
+      --flash-edge-core: rgba(8, 145, 178, 0.45);
+      --flash-radial: rgba(8, 145, 178, 0.12);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -920,6 +995,26 @@
       border-left: 1px solid var(--border);
       padding: 5px 6px;
       vertical-align: top;
+      position: relative;
+      height: 36px;
+    }
+
+    .crs-table td:first-child {
+      border-left: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: right;
+      padding-right: 8px;
+      background: rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .crs-due-row td {
+      background: var(--bg-elevated);
+      height: auto;
     }
 
     .crs-table td:first-child {
@@ -967,11 +1062,30 @@
       background: var(--slot-bg, var(--accent-soft));
       cursor: pointer;
       transition: transform 0.12s ease, filter 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    .crs-slot-card.is-spanning {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      z-index: 2;
     }
 
     .crs-slot-card:hover {
       filter: brightness(1.06);
       transform: translateY(-1px);
+    }
+
+    .crs-slot-card.is-spanning {
+      height: 100%;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
     }
 
     .crs-slot-title {
@@ -1302,6 +1416,207 @@
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-contrast);
+    }
+
+    /* Compact Underlined Digit Time Field & Expand-on-Interaction Picker */
+    .alarm-time-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .alarm-time-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .compact-time-field {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      min-height: 36px;
+      cursor: text;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .compact-time-field.expanded {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .time-slot-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .time-digit-input {
+      width: 16px;
+      height: 22px;
+      border: none;
+      border-bottom: 1.5px solid var(--text-muted);
+      border-radius: 0;
+      background: transparent;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding: 0;
+      outline: none;
+      caret-color: var(--accent);
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .time-digit-input:focus {
+      border-bottom-width: 2px;
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .time-colon-sep {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 0 1px;
+      user-select: none;
+    }
+
+    .time-pipe-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border-strong);
+      margin: 0 3px;
+      user-select: none;
+    }
+
+    .time-ampm-input {
+      width: 30px;
+      height: 22px;
+      border: none;
+      border-bottom: 1.5px solid var(--text-muted);
+      border-radius: 0;
+      background: transparent;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 0;
+      outline: none;
+      text-transform: uppercase;
+      transition: border-color var(--transition);
+    }
+
+    .time-ampm-input:focus {
+      border-bottom-width: 2px;
+      border-bottom-color: var(--accent);
+    }
+
+    .alarm-wheel-box {
+      display: none;
+      grid-template-columns: 1fr 1fr 0.9fr;
+      gap: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 6px 4px;
+      position: relative;
+    }
+
+    .alarm-wheel-box.expanded {
+      display: grid;
+    }
+
+    .alarm-drum {
+      height: 84px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 26px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .alarm-drum::-webkit-scrollbar {
+      display: none;
+    }
+
+    .alarm-drum-item {
+      height: 32px;
+      min-height: 32px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      scroll-snap-align: center;
+      border-radius: 6px;
+      transition: color 0.12s ease, background 0.12s ease, transform 0.12s ease;
+    }
+
+    .alarm-drum-item.selected {
+      color: var(--text-primary);
+      font-weight: 700;
+      background: var(--bg-elevated);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .extra-slot-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .extra-slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .plus-slot-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      transition: all var(--transition);
+    }
+
+    .plus-slot-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+      color: var(--accent);
     }
 
     .toast-box {
@@ -1642,11 +1957,14 @@
           <input id="search-input" type="text" placeholder="Search tasks..." />
         </div>
         <div class="palette-picker" role="group" aria-label="Accent Theme Color">
-          <button type="button" class="theme-dot-btn active" data-palette="emerald" title="Emerald" style="background:#10b981;"></button>
-          <button type="button" class="theme-dot-btn" data-palette="blue" title="Blue" style="background:#3b82f6;"></button>
-          <button type="button" class="theme-dot-btn" data-palette="red" title="Red" style="background:#ef4444;"></button>
-          <button type="button" class="theme-dot-btn" data-palette="orange" title="Orange" style="background:#f97316;"></button>
-          <button type="button" class="theme-dot-btn" data-palette="black" title="Black" style="background:#27272a;"></button>
+          <button type="button" class="theme-dot-btn active" data-palette="emerald" title="Matcha Green" style="background:#10b981;"></button>
+          <button type="button" class="theme-dot-btn" data-palette="blue" title="Boba Blue" style="background:#3b82f6;"></button>
+          <button type="button" class="theme-dot-btn" data-palette="red" title="Sinigang Red" style="background:#ef4444;"></button>
+          <button type="button" class="theme-dot-btn" data-palette="orange" title="Mango Orange" style="background:#f97316;"></button>
+          <button type="button" class="theme-dot-btn" data-palette="black" title="Midnight Black" style="background:#27272a;"></button>
+          <button type="button" class="theme-dot-btn" data-palette="pink" title="Caira Pink" style="background:#ec4899;"></button>
+          <button type="button" class="theme-dot-btn" data-palette="purple" title="Ube Purple" style="background:#a855f7;"></button>
+          <button type="button" class="theme-dot-btn" data-palette="cyan" title="Poolside Cyan" style="background:#06b6d4;"></button>
         </div>
         <button id="btn-theme-toggle" class="icon-action-btn" title="Toggle Dark / Light Mode">☀️</button>
         <button id="btn-open-backup" class="icon-action-btn" title="Export / Import Backup">💾</button>
@@ -1915,38 +2233,70 @@
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div>
-          <label style="font-size:11px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;">START TIME</label>
-          <div style="display:flex;gap:4px;">
-            <select id="cm-start-hr" class="field-input" style="padding:7px 6px;"></select>
-            <select id="cm-start-min" class="field-input" style="padding:7px 6px;"></select>
-            <select id="cm-start-ampm" class="field-input" style="padding:7px 6px;">
-              <option value="AM">AM</option>
-              <option value="PM">PM</option>
-            </select>
+        <div class="alarm-time-group" data-time-prefix="cm-start">
+          <div class="alarm-time-header">
+            <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">START TIME</label>
+          </div>
+          <div id="cm-start-compact" class="compact-time-field" title="Click or type digits to set start time">
+            <span class="time-slot-pair">
+              <input id="cm-start-h1" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="Start Hour First Digit" value="0" />
+              <input id="cm-start-h2" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="Start Hour Second Digit" value="8" />
+            </span>
+            <span class="time-colon-sep">:</span>
+            <span class="time-slot-pair">
+              <input id="cm-start-m1" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="Start Minute First Digit" value="3" />
+              <input id="cm-start-m2" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="Start Minute Second Digit" value="0" />
+            </span>
+            <span class="time-pipe-sep"></span>
+            <input id="cm-start-ampm" type="text" maxlength="2" class="time-ampm-input" aria-label="Start AM or PM" value="AM" />
+          </div>
+          <div id="cm-start-wheel" class="alarm-wheel-box">
+            <div id="cm-start-hr-drum" class="alarm-drum" aria-label="Start Hour"></div>
+            <div id="cm-start-min-drum" class="alarm-drum" aria-label="Start Minute"></div>
+            <div id="cm-start-ampm-drum" class="alarm-drum" aria-label="Start AM/PM"></div>
           </div>
         </div>
-        <div>
-          <label style="font-size:11px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;">END TIME</label>
-          <div style="display:flex;gap:4px;">
-            <select id="cm-end-hr" class="field-input" style="padding:7px 6px;"></select>
-            <select id="cm-end-min" class="field-input" style="padding:7px 6px;"></select>
-            <select id="cm-end-ampm" class="field-input" style="padding:7px 6px;">
-              <option value="AM">AM</option>
-              <option value="PM">PM</option>
-            </select>
+        <div class="alarm-time-group" data-time-prefix="cm-end">
+          <div class="alarm-time-header">
+            <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">END TIME</label>
+          </div>
+          <div id="cm-end-compact" class="compact-time-field" title="Click or type digits to set end time">
+            <span class="time-slot-pair">
+              <input id="cm-end-h1" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="End Hour First Digit" value="1" />
+              <input id="cm-end-h2" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="End Hour Second Digit" value="0" />
+            </span>
+            <span class="time-colon-sep">:</span>
+            <span class="time-slot-pair">
+              <input id="cm-end-m1" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="End Minute First Digit" value="0" />
+              <input id="cm-end-m2" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="End Minute Second Digit" value="0" />
+            </span>
+            <span class="time-pipe-sep"></span>
+            <input id="cm-end-ampm" type="text" maxlength="2" class="time-ampm-input" aria-label="End AM or PM" value="AM" />
+          </div>
+          <div id="cm-end-wheel" class="alarm-wheel-box">
+            <div id="cm-end-hr-drum" class="alarm-drum" aria-label="End Hour"></div>
+            <div id="cm-end-min-drum" class="alarm-drum" aria-label="End Minute"></div>
+            <div id="cm-end-ampm-drum" class="alarm-drum" aria-label="End AM/PM"></div>
           </div>
         </div>
       </div>
 
+      <div id="cm-extra-slots" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+      <button type="button" id="cm-add-slot" class="plus-slot-btn" title="Add time slot" aria-label="Add time slot">+</button>
+
       <div>
         <label style="font-size:11px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;">BLOCK COLOR</label>
         <select id="cm-color" class="field-input">
-          <option value="#10b981">Emerald Green</option>
-          <option value="#3b82f6">Cobalt Blue</option>
-          <option value="#a855f7">Violet</option>
-          <option value="#f59e0b">Amber</option>
-          <option value="#ec4899">Rose Pink</option>
+          <option value="#10b981">Matcha Green</option>
+          <option value="#3b82f6">Boba Blue</option>
+          <option value="#a855f7">Ube Purple</option>
+          <option value="#f59e0b">Keso Yellow</option>
+          <option value="#ec4899">Caira Pink</option>
+          <option value="#ef4444">Sinigang Red</option>
+          <option value="#f97316">Mango Orange</option>
+          <option value="#06b6d4">Poolside Cyan</option>
+          <option value="#18181b">Midnight Black</option>
         </select>
       </div>
       <div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px;">
@@ -1997,7 +2347,7 @@
         <button id="bk-close" class="btn-ghost" style="padding:4px 8px;">✕</button>
       </div>
       <p style="font-size:12.5px;color:var(--text-secondary);">
-        Your subjects, tasks, CRS schedule, theme choice, and timer logs are saved automatically in your browser and synced when signed in.
+        Your subjects, tasks, CRS schedule, theme choice, and timer logs are saved automatically in your browser.
       </p>
       <button id="bk-export" class="btn-primary" style="justify-content:center;">⬇ Export JSON Backup</button>
       <label class="btn-ghost" style="justify-content:center;cursor:pointer;">
@@ -2011,6 +2361,24 @@
     </div>
   </div>
 
+  <!-- Modal: Student Session -->
+  <div id="session-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-family:'Plus Jakarta Sans';font-size:15px;">Student Session</strong>
+        <button id="sm-close" class="btn-ghost" style="padding:4px 8px;">✕</button>
+      </div>
+      <p id="sm-status-text" style="font-size:12.5px;color:var(--text-secondary);">
+        Currently browsing in Guest Mode.
+      </p>
+      <input id="sm-email-input" type="email" class="field-input" placeholder="student@university.edu" />
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px;">
+        <button id="sm-signout" type="button" class="btn-ghost" style="color:var(--exam-color);display:none;">Log Out</button>
+        <button id="sm-signin" type="button" class="btn-primary" style="margin-left:auto;">Save Session</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast-box"></div>
 
   <!-- Gentle 3-Pulse Accent Screen Glow Overlay -->
@@ -2018,8 +2386,8 @@
 
   <script>
     const STORAGE_KEY = 'chadmode_v1';
-    const LEGACY_STORAGE_KEY = 'pokusnag_v1';
     const CLEAN_INIT_KEY = 'chadmode_clean_v1_initialized';
+    const SESSION_EMAIL_KEY = 'chadmode_user_email';
     const SUBJECT_COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#a855f7', '#ec4899', '#06b6d4'];
 
     // Returns YYYY-MM-DD shifted by `days` from local today
@@ -2042,32 +2410,24 @@
       if (dateStr === tomorrow) return 'Tomorrow';
       if (dateStr === yesterday) return 'Yesterday';
       const [y, m, d] = dateStr.split('-').map(Number);
-      return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const dt = new Date(y, (m || 1) - 1, d || 1);
+      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
 
-    // Converts 24-hour HH:MM string to 12-hour AM/PM display text
+    // Formats 24-hour HH:MM into 12-hour h:MM AM/PM for schedule labels
     function formatTime12(hhmm) {
-      const [hRaw, mRaw] = (hhmm || '08:00').split(':').map(Number);
-      const h = Number.isFinite(hRaw) ? hRaw : 8;
-      const m = Number.isFinite(mRaw) ? mRaw : 0;
-      const period = h >= 12 ? 'PM' : 'AM';
-      let h12 = h % 12;
-      if (h12 === 0) h12 = 12;
-      return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+      if (!hhmm || !hhmm.includes(':')) return hhmm || '';
+      const [hRaw, mRaw] = hhmm.split(':').map(Number);
+      if (!Number.isFinite(hRaw) || !Number.isFinite(mRaw)) return hhmm;
+      const ampm = hRaw >= 12 ? 'PM' : 'AM';
+      let hr12 = hRaw % 12;
+      if (hr12 === 0) hr12 = 12;
+      return `${hr12}:${String(mRaw).padStart(2, '0')} ${ampm}`;
     }
 
-    // Escapes user text before inserting into HTML strings
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // Converts hex color to rgba() with a given opacity
+    // Converts a hex color into rgba string with given alpha
     function hexToRgba(hex, alpha) {
-      const clean = (hex || '#10b981').replace('#', '');
+      const clean = (hex || '#10b981').replace('#', '').trim();
       const full = clean.length === 3
         ? clean.split('').map(ch => ch + ch).join('')
         : clean.padEnd(6, '0').slice(0, 6);
@@ -2079,36 +2439,255 @@
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
-    // Builds contrasting colors for recurring class schedule blocks
+    // Builds readable class block styling tokens adapted to current light/dark mode
     function getClassBlockStyle(color) {
-      const base = color || '#10b981';
+      const baseColor = color || '#10b981';
       const isLight = state.mode === 'light';
       return {
-        bg: hexToRgba(base, isLight ? 0.16 : 0.22),
-        border: hexToRgba(base, isLight ? 0.42 : 0.48),
-        bar: base,
-        titleColor: isLight ? '#0f172a' : '#f8fafc',
-        metaColor: isLight ? '#334155' : '#cbd5e1'
+        bg: hexToRgba(baseColor, isLight ? 0.16 : 0.22),
+        border: hexToRgba(baseColor, isLight ? 0.42 : 0.48),
+        bar: baseColor,
+        titleColor: isLight ? '#101b17' : '#eff5f2',
+        metaColor: isLight ? '#3d524a' : '#b7c8c0'
       };
     }
 
-    // Populates hour and minute selects in the Add/Edit Class modal
-    function populate12HourSelects() {
-      const hrIds = ['cm-start-hr', 'cm-end-hr'];
-      const minIds = ['cm-start-min', 'cm-end-min'];
-      const hrOpts = Array.from({ length: 12 }, (_, i) => {
-        const val = i + 1;
-        return `<option value="${val}">${val}</option>`;
-      }).join('');
-      const minOpts = Array.from({ length: 60 }, (_, i) => {
-        const m = String(i).padStart(2, '0');
-        return `<option value="${m}">${m}</option>`;
-      }).join('');
-      hrIds.forEach(id => { document.getElementById(id).innerHTML = hrOpts; });
-      minIds.forEach(id => { document.getElementById(id).innerHTML = minOpts; });
+    // Escapes HTML special characters for safe string interpolation
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    // Sets 12-hour time picker controls from a 24-hour HH:MM string
+    // Expands or collapses the wheel picker when interacting with a time group
+    function setTimePickerExpanded(prefix, expanded) {
+      const wheel = document.getElementById(`${prefix}-wheel`);
+      const compact = document.getElementById(`${prefix}-compact`);
+      if (wheel) wheel.classList.toggle('expanded', !!expanded);
+      if (compact) compact.classList.toggle('expanded', !!expanded);
+    }
+
+    // Reads the 4 underlined digit slots + AM/PM slot and normalizes to HH:MM
+    function readCompactSlotsTo24(prefix) {
+      const h1 = (document.getElementById(`${prefix}-h1`)?.value || '0').replace(/\D/g, '');
+      const h2 = (document.getElementById(`${prefix}-h2`)?.value || '0').replace(/\D/g, '');
+      const m1 = (document.getElementById(`${prefix}-m1`)?.value || '0').replace(/\D/g, '');
+      const m2 = (document.getElementById(`${prefix}-m2`)?.value || '0').replace(/\D/g, '');
+      const ampmRaw = (document.getElementById(`${prefix}-ampm`)?.value || 'AM').trim().toUpperCase();
+
+      if (!h1 && !h2 && !m1 && !m2) return null;
+
+      let hr12 = Number(`${h1 || '0'}${h2 || '0'}`);
+      const mm = Number(`${m1 || '0'}${m2 || '0'}`);
+      if (!Number.isFinite(hr12) || !Number.isFinite(mm) || hr12 < 1 || hr12 > 12 || mm < 0 || mm > 59) {
+        return null;
+      }
+
+      const ampm = ampmRaw.startsWith('P') ? 'PM' : 'AM';
+      let hr24 = hr12;
+      if (ampm === 'AM') {
+        if (hr24 === 12) hr24 = 0;
+      } else {
+        if (hr24 !== 12) hr24 += 12;
+      }
+      return `${String(hr24).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+
+    // Writes hour, minute, and AM/PM into the compact underlined slots
+    function writeCompactSlots(prefix, hr12, minStr, ampm) {
+      const hrPadded = String(hr12).padStart(2, '0');
+      const minPadded = String(minStr).padStart(2, '0');
+      const h1El = document.getElementById(`${prefix}-h1`);
+      const h2El = document.getElementById(`${prefix}-h2`);
+      const m1El = document.getElementById(`${prefix}-m1`);
+      const m2El = document.getElementById(`${prefix}-m2`);
+      const apEl = document.getElementById(`${prefix}-ampm`);
+      if (h1El) h1El.value = hrPadded[0];
+      if (h2El) h2El.value = hrPadded[1];
+      if (m1El) m1El.value = minPadded[0];
+      if (m2El) m2El.value = minPadded[1];
+      if (apEl) apEl.value = ampm;
+    }
+
+    // Builds markup for a full start + end time picker block matching the main controls
+    function buildTimeGroupMarkup(prefix, labelText, ariaPrefix) {
+      return `
+        <div class="alarm-time-group" data-time-prefix="${escapeHtml(prefix)}">
+          <div class="alarm-time-header">
+            <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">${escapeHtml(labelText)}</label>
+          </div>
+          <div id="${escapeHtml(prefix)}-compact" class="compact-time-field" title="Click or type digits to set ${escapeHtml(ariaPrefix.toLowerCase())} time">
+            <span class="time-slot-pair">
+              <input id="${escapeHtml(prefix)}-h1" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="${escapeHtml(ariaPrefix)} Hour First Digit" value="0" />
+              <input id="${escapeHtml(prefix)}-h2" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="${escapeHtml(ariaPrefix)} Hour Second Digit" value="8" />
+            </span>
+            <span class="time-colon-sep">:</span>
+            <span class="time-slot-pair">
+              <input id="${escapeHtml(prefix)}-m1" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="${escapeHtml(ariaPrefix)} Minute First Digit" value="0" />
+              <input id="${escapeHtml(prefix)}-m2" type="text" inputmode="numeric" maxlength="1" class="time-digit-input" aria-label="${escapeHtml(ariaPrefix)} Minute Second Digit" value="0" />
+            </span>
+            <span class="time-pipe-sep"></span>
+            <input id="${escapeHtml(prefix)}-ampm" type="text" maxlength="2" class="time-ampm-input" aria-label="${escapeHtml(ariaPrefix)} AM or PM" value="AM" />
+          </div>
+          <div id="${escapeHtml(prefix)}-wheel" class="alarm-wheel-box">
+            <div id="${escapeHtml(prefix)}-hr-drum" class="alarm-drum" aria-label="${escapeHtml(ariaPrefix)} Hour"></div>
+            <div id="${escapeHtml(prefix)}-min-drum" class="alarm-drum" aria-label="${escapeHtml(ariaPrefix)} Minute"></div>
+            <div id="${escapeHtml(prefix)}-ampm-drum" class="alarm-drum" aria-label="${escapeHtml(ariaPrefix)} AM/PM"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Wires a single time picker prefix (compact underlined digit slots + wheel drums)
+    function wireSingleTimePicker(prefix) {
+      const hours = Array.from({ length: 12 }, (_, i) => ({ val: String(i + 1), label: String(i + 1) }));
+      const mins = Array.from({ length: 60 }, (_, i) => {
+        const m = String(i).padStart(2, '0');
+        return { val: m, label: m };
+      });
+      const ampms = [
+        { val: 'AM', label: 'AM' },
+        { val: 'PM', label: 'PM' }
+      ];
+
+      const setupDrum = (part, items) => {
+        const drum = document.getElementById(`${prefix}-${part}-drum`);
+        if (!drum) return;
+        drum.dataset.value = items[0].val;
+        drum.innerHTML = items.map(it =>
+          `<button type="button" class="alarm-drum-item" data-val="${it.val}">${it.label}</button>`
+        ).join('');
+
+        const syncDrumSelection = (targetVal, smooth = false) => {
+          const btns = Array.from(drum.querySelectorAll('.alarm-drum-item'));
+          const matched = btns.find(b => b.dataset.val === String(targetVal)) || btns[0];
+          if (!matched) return;
+          drum.dataset.value = matched.dataset.val;
+          btns.forEach(b => b.classList.toggle('selected', b === matched));
+          const itemHeight = 32;
+          const idx = btns.indexOf(matched);
+          drum.scrollTo({
+            top: idx * itemHeight,
+            behavior: smooth ? 'smooth' : 'auto'
+          });
+        };
+
+        drum._syncValue = syncDrumSelection;
+
+        drum.querySelectorAll('.alarm-drum-item').forEach(btn => {
+          btn.onclick = () => {
+            syncDrumSelection(btn.dataset.val, true);
+            syncCompactFromWheel(prefix);
+          };
+        });
+
+        drum.addEventListener('scroll', () => {
+          clearTimeout(drum._scrollTimer);
+          drum._scrollTimer = setTimeout(() => {
+            const itemHeight = 32;
+            const btns = Array.from(drum.querySelectorAll('.alarm-drum-item'));
+            const idx = Math.max(0, Math.min(btns.length - 1, Math.round(drum.scrollTop / itemHeight)));
+            const chosen = btns[idx];
+            if (chosen) {
+              drum.dataset.value = chosen.dataset.val;
+              btns.forEach(b => b.classList.toggle('selected', b === chosen));
+              syncCompactFromWheel(prefix);
+            }
+          }, 80);
+        });
+      };
+
+      setupDrum('hr', hours);
+      setupDrum('min', mins);
+      setupDrum('ampm', ampms);
+
+      const groupEl = document.querySelector(`.alarm-time-group[data-time-prefix="${prefix}"]`);
+      if (groupEl) {
+        groupEl.addEventListener('focusin', () => setTimePickerExpanded(prefix, true));
+        groupEl.addEventListener('click', () => setTimePickerExpanded(prefix, true));
+      }
+
+      const digitOrder = [`${prefix}-h1`, `${prefix}-h2`, `${prefix}-m1`, `${prefix}-m2`, `${prefix}-ampm`];
+      digitOrder.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+
+        el.addEventListener('focus', () => {
+          setTimePickerExpanded(prefix, true);
+          el.select();
+        });
+
+        el.addEventListener('input', () => {
+          if (id.endsWith('-ampm')) {
+            const cleaned = el.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 2);
+            if (cleaned === 'A') {
+              el.value = 'AM';
+            } else if (cleaned === 'P') {
+              el.value = 'PM';
+            } else {
+              el.value = cleaned;
+            }
+            if (el.value === 'AM' || el.value === 'PM') {
+              const ampmDrum = document.getElementById(`${prefix}-ampm-drum`);
+              if (ampmDrum && ampmDrum._syncValue) ampmDrum._syncValue(el.value, true);
+            }
+            return;
+          }
+
+          const digitsOnly = el.value.replace(/\D/g, '');
+          el.value = digitsOnly.slice(-1);
+
+          if (el.value && idx < digitOrder.length - 1) {
+            const nextEl = document.getElementById(digitOrder[idx + 1]);
+            if (nextEl) {
+              nextEl.focus();
+              nextEl.select();
+            }
+          }
+
+          const parsed = readCompactSlotsTo24(prefix);
+          if (parsed) {
+            const [hRaw, mRaw] = parsed.split(':').map(Number);
+            const ampm = hRaw >= 12 ? 'PM' : 'AM';
+            let hr12 = hRaw % 12;
+            if (hr12 === 0) hr12 = 12;
+            const hrDrum = document.getElementById(`${prefix}-hr-drum`);
+            const minDrum = document.getElementById(`${prefix}-min-drum`);
+            const ampmDrum = document.getElementById(`${prefix}-ampm-drum`);
+            if (hrDrum && hrDrum._syncValue) hrDrum._syncValue(String(hr12), true);
+            if (minDrum && minDrum._syncValue) minDrum._syncValue(String(mRaw).padStart(2, '0'), true);
+            if (ampmDrum && ampmDrum._syncValue) ampmDrum._syncValue(ampm, true);
+          }
+        });
+
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Backspace' && !el.value && idx > 0) {
+            const prevEl = document.getElementById(digitOrder[idx - 1]);
+            if (prevEl) prevEl.focus();
+          }
+        });
+      });
+    }
+
+    // Populates hour, minute, and AM/PM alarm drums and wires compact digit typing
+    function populateAlarmDrums() {
+      const prefixes = ['cm-start', 'cm-end'];
+      prefixes.forEach(prefix => wireSingleTimePicker(prefix));
+
+      // Collapse expanded time wheels when clicking outside any time group
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.alarm-time-group')) {
+          document.querySelectorAll('.alarm-time-group[data-time-prefix]').forEach(g => {
+            setTimePickerExpanded(g.dataset.timePrefix, false);
+          });
+        }
+      });
+    }
+
+    // Sets compact underlined slots and alarm drums from a 24-hour HH:MM string
     function set12HourPicker(prefix, hhmm) {
       const [hRaw, mRaw] = (hhmm || '08:00').split(':').map(Number);
       const h = Number.isFinite(hRaw) ? hRaw : 8;
@@ -2116,22 +2695,125 @@
       const ampm = h >= 12 ? 'PM' : 'AM';
       let hr12 = h % 12;
       if (hr12 === 0) hr12 = 12;
-      document.getElementById(`${prefix}-hr`).value = String(hr12);
-      document.getElementById(`${prefix}-min`).value = String(m).padStart(2, '0');
-      document.getElementById(`${prefix}-ampm`).value = ampm;
+
+      const hrDrum = document.getElementById(`${prefix}-hr-drum`);
+      const minDrum = document.getElementById(`${prefix}-min-drum`);
+      const ampmDrum = document.getElementById(`${prefix}-ampm-drum`);
+
+      if (hrDrum && hrDrum._syncValue) hrDrum._syncValue(String(hr12), false);
+      if (minDrum && minDrum._syncValue) minDrum._syncValue(String(m).padStart(2, '0'), false);
+      if (ampmDrum && ampmDrum._syncValue) ampmDrum._syncValue(ampm, false);
+
+      writeCompactSlots(prefix, hr12, String(m).padStart(2, '0'), ampm);
     }
 
-    // Reads 12-hour time picker controls into a 24-hour HH:MM string
+    // Syncs compact underlined slots to match current alarm drum values
+    function syncCompactFromWheel(prefix) {
+      const hr = Number(document.getElementById(`${prefix}-hr-drum`).dataset.value) || 8;
+      const min = document.getElementById(`${prefix}-min-drum`).dataset.value || '00';
+      const ampm = document.getElementById(`${prefix}-ampm-drum`).dataset.value || 'AM';
+      writeCompactSlots(prefix, hr, min, ampm);
+    }
+
+    // Reads active compact digit slots (falling back to alarm wheel) into HH:MM
     function read12HourPicker(prefix) {
-      let hr12 = Number(document.getElementById(`${prefix}-hr`).value) || 12;
-      const min = document.getElementById(`${prefix}-min`).value || '00';
-      const ampm = document.getElementById(`${prefix}-ampm`).value;
+      const fromSlots = readCompactSlotsTo24(prefix);
+      if (fromSlots) return fromSlots;
+
+      let hr12 = Number(document.getElementById(`${prefix}-hr-drum`).dataset.value) || 12;
+      const min = document.getElementById(`${prefix}-min-drum`).dataset.value || '00';
+      const ampm = document.getElementById(`${prefix}-ampm-drum`).dataset.value || 'AM';
       if (ampm === 'AM') {
         if (hr12 === 12) hr12 = 0;
       } else {
         if (hr12 !== 12) hr12 += 12;
       }
       return `${String(hr12).padStart(2, '0')}:${min}`;
+    }
+
+    // Parses flexible typed time strings (like 1:00 PM, 13:00, 1p, 100p) into 24-hour HH:MM
+    function parseFlexibleTimeTo24(raw) {
+      if (!raw) return null;
+      const s = String(raw).trim().toUpperCase();
+      if (!s) return null;
+
+      // 24-hour format e.g. 13:00 or 8:30
+      const m24 = s.match(/^(\d{1,2}):(\d{2})$/);
+      if (m24 && !/[AP]/.test(s)) {
+        const hh = Number(m24[1]);
+        const mm = Number(m24[2]);
+        if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+          return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+        }
+        return null;
+      }
+
+      // 12-hour format with AM/PM or A/P (e.g. 1:00 PM, 1PM, 130p, 830a)
+      const m12 = s.match(/^(\d{1,4})(?::(\d{2}))?\s*(AM|PM|A|P)$/);
+      if (!m12) return null;
+
+      let digits = m12[1];
+      let hh = 0;
+      let mm = 0;
+
+      if (m12[2] !== undefined) {
+        hh = Number(digits);
+        mm = Number(m12[2]);
+      } else if (digits.length <= 2) {
+        hh = Number(digits);
+        mm = 0;
+      } else {
+        mm = Number(digits.slice(-2));
+        hh = Number(digits.slice(0, -2));
+      }
+
+      if (hh < 1 || hh > 12 || mm < 0 || mm > 59) return null;
+
+      const isPM = m12[3].startsWith('P');
+      let hr24 = hh;
+      if (!isPM && hr24 === 12) hr24 = 0;
+      if (isPM && hr24 !== 12) hr24 += 12;
+      return `${String(hr24).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+
+    // Appends another pair of start and end time pickers matching the main controls
+    function addExtraSlotRow(startHHMM = '13:00', endHHMM = '16:00') {
+      const container = document.getElementById('cm-extra-slots');
+      if (!container) return;
+      const slotUid = `cm-slot-${Date.now()}-${container.children.length + 1}`;
+      const startPrefix = `${slotUid}-start`;
+      const endPrefix = `${slotUid}-end`;
+
+      const row = document.createElement('div');
+      row.className = 'extra-slot-card';
+      row.dataset.startPrefix = startPrefix;
+      row.dataset.endPrefix = endPrefix;
+      row.innerHTML = `
+        <div class="extra-slot-head">
+          <span>#${container.children.length + 2}</span>
+          <button type="button" class="btn-ghost cm-remove-slot" style="padding:2px 7px;font-size:11px;color:var(--exam-color);">✕</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          ${buildTimeGroupMarkup(startPrefix, 'START TIME', 'Slot Start')}
+          ${buildTimeGroupMarkup(endPrefix, 'END TIME', 'Slot End')}
+        </div>
+      `;
+
+      row.querySelector('.cm-remove-slot').onclick = () => {
+        row.remove();
+        Array.from(container.children).forEach((el, i) => {
+          const lbl = el.querySelector('.extra-slot-head span');
+          if (lbl) lbl.textContent = `#${i + 2}`;
+        });
+      };
+
+      container.appendChild(row);
+      wireSingleTimePicker(startPrefix);
+      wireSingleTimePicker(endPrefix);
+      set12HourPicker(startPrefix, startHHMM);
+      set12HourPicker(endPrefix, endHHMM);
+      setTimePickerExpanded(startPrefix, false);
+      setTimePickerExpanded(endPrefix, false);
     }
 
     // Shows a temporary toast message in the corner
@@ -2202,11 +2884,11 @@
       showToast(labelText || 'Session complete!');
     }
 
-    // Returns a clean blank-slate state with no sample items
+    // Returns a clean blank-slate state with light theme as default
     function createSeedData() {
       const today = dateOffsetStr(0);
       return {
-        mode: 'dark',
+        mode: 'light',
         palette: 'emerald',
         activeView: 'tasks',
         activeCategory: 'All',
@@ -2228,12 +2910,11 @@
     let editingClassId = null;
     let collapsedGroups = { completed: false };
 
-    // Loads saved state from localStorage, enforcing a clean slate on first run
+    // Loads saved state from localStorage
     function loadState() {
       try {
         if (!localStorage.getItem(CLEAN_INIT_KEY)) {
           localStorage.removeItem(STORAGE_KEY);
-          localStorage.removeItem(LEGACY_STORAGE_KEY);
           localStorage.setItem(CLEAN_INIT_KEY, '1');
           state = createSeedData();
           saveState();
@@ -2254,22 +2935,33 @@
       }
     }
 
-    // Saves current application state to localStorage and triggers cloud sync if hooked
+    // Saves current application state to localStorage
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
         // Ignore storage quota errors
       }
-      if (typeof window.__chadmodePushCloudState === 'function') {
-        window.__chadmodePushCloudState();
+    }
+
+    // Updates the session button label based on local session state
+    function updateSessionButton() {
+      const btn = document.getElementById('btn-auth-session');
+      if (!btn) return;
+      const email = localStorage.getItem(SESSION_EMAIL_KEY);
+      if (email) {
+        btn.textContent = 'Log Out';
+        btn.title = `Signed in as ${email} — Click to manage session`;
+      } else {
+        btn.textContent = 'Sign In';
+        btn.title = 'Guest mode — Click to set student session';
       }
     }
 
     // Applies light/dark mode and active accent palette to <html>
     function applyMode() {
       document.documentElement.setAttribute('data-mode', state.mode);
-      const validPalettes = ['emerald', 'blue', 'red', 'orange', 'black'];
+      const validPalettes = ['emerald', 'blue', 'red', 'orange', 'black', 'pink', 'purple', 'cyan'];
       const activePalette = validPalettes.includes(state.palette) ? state.palette : 'emerald';
       state.palette = activePalette;
       document.documentElement.setAttribute('data-palette', activePalette);
@@ -2664,30 +3356,73 @@
       });
       html += `</tr>`;
 
-      const startPoints = Array.from(new Set(state.classes.map(c => c.start))).sort((a, b) => timeToMinutes(a) - timeToMinutes(b));
+      // Collect both start and end times as sorted rows in the TIME column
+      const timeSet = new Set();
+      state.classes.forEach(c => {
+        if (c.start) timeSet.add(c.start);
+        if (c.end) timeSet.add(c.end);
+      });
+      const timeRows = Array.from(timeSet).sort((a, b) => timeToMinutes(a) - timeToMinutes(b));
 
       if (!showClasses) {
         html += `<tr><td>—</td><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">Class schedule layer hidden.</td></tr>`;
-      } else if (startPoints.length === 0) {
+      } else if (timeRows.length === 0) {
         html += `<tr><td>—</td><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">No classes yet. Click <strong>+ Add Class</strong> to build your CRS-style schedule.</td></tr>`;
       } else {
-        startPoints.forEach(startTime => {
-          html += `<tr><td>${formatTime12(startTime)}</td>`;
+        timeRows.forEach((rowTime, rowIdx) => {
+          const rowMin = timeToMinutes(rowTime);
+          html += `<tr><td>${formatTime12(rowTime)}</td>`;
+
           days.forEach(d => {
-            const matching = state.classes.filter(c => c.days.includes(d.dow) && c.start === startTime);
-            const cards = matching.map(c => {
-              const st = getClassBlockStyle(c.color);
-              return `
-                <div class="crs-slot-card"
-                     style="--slot-bg:${st.bg};--slot-border:${st.border};--slot-color:${st.bar};--slot-text:${st.titleColor};--slot-sub:${st.metaColor};"
-                     onclick="openClassModal('${c.id}')">
-                  <div class="crs-slot-title">${escapeHtml(c.subject)}</div>
-                  <div class="crs-slot-meta">${formatTime12(c.start)} – ${formatTime12(c.end)}${c.room ? ' • ' + escapeHtml(c.room) : ''}</div>
-                </div>
-              `;
-            }).join('');
-            html += `<td>${cards}</td>`;
+            // Classes active across [startMin, endMin) for this day
+            const activeClasses = state.classes
+              .filter(c => {
+                if (!c.days.includes(d.dow)) return false;
+                const sMin = timeToMinutes(c.start);
+                const eMin = timeToMinutes(c.end);
+                const effectiveEnd = eMin > sMin ? eMin : sMin + 60;
+                return rowMin >= sMin && rowMin < effectiveEnd;
+              })
+              .sort((a, b) => {
+                const diff = timeToMinutes(a.start) - timeToMinutes(b.start);
+                return diff !== 0 ? diff : a.subject.localeCompare(b.subject);
+              });
+
+            const laneCount = Math.max(1, activeClasses.length);
+            let cellContent = '';
+
+            activeClasses.forEach((c, laneIdx) => {
+              const sMin = timeToMinutes(c.start);
+              const eMin = timeToMinutes(c.end);
+              const effectiveEnd = eMin > sMin ? eMin : sMin + 60;
+
+              // Render the block on its starting row, extending down to the row right before endTime
+              if (rowTime === c.start) {
+                let endRowIdx = timeRows.findIndex(t => timeToMinutes(t) >= effectiveEnd);
+                if (endRowIdx === -1) endRowIdx = timeRows.length;
+                const spanRows = Math.max(1, endRowIdx - rowIdx);
+                const st = getClassBlockStyle(c.color);
+
+                const widthPct = 100 / laneCount;
+                const leftPct = laneIdx * widthPct;
+                const posStyle = spanRows > 1
+                  ? `height: calc(${spanRows * 100}% - 4px); width: calc(${widthPct}% - 4px); left: calc(${leftPct}% + 2px);`
+                  : `width: calc(${widthPct}% - 4px); margin-left: ${laneIdx > 0 ? '2px' : '0'};`;
+
+                cellContent += `
+                  <div class="crs-slot-card ${spanRows > 1 ? 'is-spanning' : ''}"
+                       style="--slot-bg:${st.bg};--slot-border:${st.border};--slot-color:${st.bar};--slot-text:${st.titleColor};--slot-sub:${st.metaColor};${posStyle}"
+                       onclick="openClassModal('${c.id}')">
+                    <div class="crs-slot-title">${escapeHtml(c.subject)}</div>
+                    <div class="crs-slot-meta">${formatTime12(c.start)} – ${formatTime12(c.end)}${c.room ? ' • ' + escapeHtml(c.room) : ''}</div>
+                  </div>
+                `;
+              }
+            });
+
+            html += `<td>${cellContent}</td>`;
           });
+
           html += `</tr>`;
         });
       }
@@ -2839,6 +3574,11 @@
       const modal = document.getElementById('class-modal');
       const delBtn = document.getElementById('cm-delete');
       const chips = document.querySelectorAll('#cm-days .day-chip');
+      const extraWrap = document.getElementById('cm-extra-slots');
+      if (extraWrap) extraWrap.innerHTML = '';
+
+      setTimePickerExpanded('cm-start', false);
+      setTimePickerExpanded('cm-end', false);
 
       if (classId) {
         const c = state.classes.find(x => x.id === classId);
@@ -2855,8 +3595,8 @@
         document.getElementById('cm-heading').textContent = 'Add Class Schedule';
         document.getElementById('cm-subject').value = '';
         document.getElementById('cm-room').value = '';
-        set12HourPicker('cm-start', '08:30');
-        set12HourPicker('cm-end', '10:00');
+        set12HourPicker('cm-start', '08:00');
+        set12HourPicker('cm-end', '12:00');
         document.getElementById('cm-color').value = '#10b981';
         chips.forEach(ch => ch.classList.remove('selected'));
         delBtn.style.display = 'none';
@@ -3087,6 +3827,41 @@
       saveState();
     };
 
+    document.getElementById('btn-auth-session').onclick = () => {
+      const modal = document.getElementById('session-modal');
+      const email = localStorage.getItem(SESSION_EMAIL_KEY) || '';
+      document.getElementById('sm-email-input').value = email;
+      document.getElementById('sm-status-text').textContent = email
+        ? `Signed in locally as ${email}.`
+        : 'Currently browsing in Guest Mode. Enter an email to save a local student profile.';
+      document.getElementById('sm-signout').style.display = email ? 'inline-flex' : 'none';
+      modal.classList.add('open');
+      document.getElementById('sm-email-input').focus();
+    };
+
+    document.getElementById('sm-close').onclick = () => {
+      document.getElementById('session-modal').classList.remove('open');
+    };
+
+    document.getElementById('sm-signin').onclick = () => {
+      const val = document.getElementById('sm-email-input').value.trim();
+      if (!val) {
+        showToast('Please enter an email address.');
+        return;
+      }
+      localStorage.setItem(SESSION_EMAIL_KEY, val);
+      updateSessionButton();
+      document.getElementById('session-modal').classList.remove('open');
+      showToast(`Signed in as ${val}`);
+    };
+
+    document.getElementById('sm-signout').onclick = () => {
+      localStorage.removeItem(SESSION_EMAIL_KEY);
+      updateSessionButton();
+      document.getElementById('session-modal').classList.remove('open');
+      showToast('Switched to Guest Mode');
+    };
+
     document.getElementById('search-input').oninput = e => {
       state.searchQuery = e.target.value;
       renderTasksList();
@@ -3206,6 +3981,7 @@
 
     document.getElementById('btn-open-class-modal').onclick = () => openClassModal(null);
     document.getElementById('cm-close').onclick = () => document.getElementById('class-modal').classList.remove('open');
+    document.getElementById('cm-add-slot').onclick = () => addExtraSlotRow('13:00', '16:00');
     document.querySelectorAll('#cm-days .day-chip').forEach(ch => {
       ch.onclick = () => ch.classList.toggle('selected');
     });
@@ -3213,8 +3989,20 @@
     document.getElementById('cm-save').onclick = () => {
       const subject = document.getElementById('cm-subject').value.trim();
       const room = document.getElementById('cm-room').value.trim();
-      const start = read12HourPicker('cm-start');
-      const end = read12HourPicker('cm-end');
+      const parsedStart = readCompactSlotsTo24('cm-start');
+      const parsedEnd = readCompactSlotsTo24('cm-end');
+
+      if (!parsedStart) {
+        showToast('Enter a valid start time (hours 01–12, minutes 00–59).');
+        return;
+      }
+      if (!parsedEnd) {
+        showToast('Enter a valid end time (hours 01–12, minutes 00–59).');
+        return;
+      }
+
+      const start = parsedStart;
+      const end = parsedEnd;
       const color = document.getElementById('cm-color').value;
       const days = Array.from(document.querySelectorAll('#cm-days .day-chip.selected')).map(c => Number(c.dataset.day));
 
@@ -3223,20 +4011,58 @@
         return;
       }
 
+      const extraCards = Array.from(document.querySelectorAll('#cm-extra-slots .extra-slot-card'));
+      const extraSlots = [];
+      for (let i = 0; i < extraCards.length; i++) {
+        const card = extraCards[i];
+        const sPrefix = card.dataset.startPrefix;
+        const ePrefix = card.dataset.endPrefix;
+        const s24 = readCompactSlotsTo24(sPrefix);
+        const e24 = readCompactSlotsTo24(ePrefix);
+        if (!s24 || !e24) {
+          showToast(`Enter a valid start and end time for slot #${i + 2}.`);
+          return;
+        }
+        extraSlots.push({ start: s24, end: e24, room });
+      }
+
       if (editingClassId) {
         const c = state.classes.find(x => x.id === editingClassId);
         if (c) Object.assign(c, { subject, room, start, end, color, days });
+        extraSlots.forEach((slot, i) => {
+          state.classes.push({
+            id: 'c_' + (Date.now() + i + 1),
+            subject,
+            room: slot.room,
+            start: slot.start,
+            end: slot.end,
+            color,
+            days
+          });
+        });
       } else {
+        const baseId = 'c_' + Date.now();
         state.classes.push({
-          id: 'c_' + Date.now(),
+          id: baseId,
           subject, room, start, end, color, days
+        });
+        extraSlots.forEach((slot, i) => {
+          state.classes.push({
+            id: `${baseId}_${i + 1}`,
+            subject,
+            room: slot.room,
+            start: slot.start,
+            end: slot.end,
+            color,
+            days
+          });
         });
       }
 
       saveState();
       document.getElementById('class-modal').classList.remove('open');
       renderCalendarView();
-      showToast('Class schedule saved');
+      showToast(extraSlots.length > 0 ? `Saved ${extraSlots.length + 1} time slots for ${subject}` : 'Class schedule saved');
     };
 
     document.getElementById('cm-delete').onclick = () => {
@@ -3392,6 +4218,7 @@
       state.tasks = [];
       state.classes = [];
       state.focusLogs = [];
+      state.categories = [];
       saveState();
       initApp();
       document.getElementById('backup-modal').classList.remove('open');
@@ -3400,8 +4227,9 @@
 
     // Initializes the workspace
     function initApp() {
-      populate12HourSelects();
+      populateAlarmDrums();
       loadState();
+      updateSessionButton();
       applyMode();
       document.getElementById('qa-date').value = dateOffsetStr(0);
       renderCategoryStrip();
@@ -3414,99 +4242,6 @@
     } else {
       initApp();
     }
-  </script>
-
-  <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAWyfb4gR6jwDTyU2odi-1fPxQLrgi9ojA",
-      authDomain: "chadmode-726b4.firebaseapp.com",
-      projectId: "chadmode-726b4",
-      storageBucket: "chadmode-726b4.firebasestorage.app",
-      messagingSenderId: "867138267446",
-      appId: "1:867138267446:web:5d20bd6594fd3effd32b97"
-    };
-
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    const authBtn = document.getElementById("btn-auth-session");
-    let currentUser = null;
-    let unsubscribeDoc = null;
-    let isApplyingRemote = false;
-
-    function refreshCurrentViewAfterSync() {
-      applyMode();
-      renderCategoryStrip();
-      renderTasksList();
-      if (state.activeView === "calendar") renderCalendarView();
-      if (state.activeView === "focus") renderTimerView();
-      if (state.activeView === "analytics") renderAnalyticsView();
-    }
-
-    window.__chadmodePushCloudState = async () => {
-      if (isApplyingRemote || !currentUser) return;
-      try {
-        await setDoc(doc(db, "users", currentUser.uid), {
-          planner: state,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-      } catch (err) {
-        console.warn("Firestore sync failed:", err);
-      }
-    };
-
-    authBtn.addEventListener("click", async () => {
-      if (currentUser) {
-        try {
-          await signOut(auth);
-        } catch (_) {}
-        localStorage.setItem("chadmode_auth_mode", "guest");
-        localStorage.removeItem("chadmode_user_email");
-        window.location.href = "index.html";
-      } else {
-        window.location.href = "index.html";
-      }
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      if (unsubscribeDoc) {
-        unsubscribeDoc();
-        unsubscribeDoc = null;
-      }
-
-      if (user) {
-        currentUser = user;
-        localStorage.setItem("chadmode_auth_mode", "google");
-        localStorage.setItem("chadmode_user_email", user.email || "");
-        authBtn.textContent = "Log Out";
-        authBtn.title = `Signed in as ${user.email || "Google Account"} — Click to Log Out`;
-
-        const ref = doc(db, "users", user.uid);
-        unsubscribeDoc = onSnapshot(ref, (snap) => {
-          if (snap.exists() && snap.data() && snap.data().planner) {
-            isApplyingRemote = true;
-            state = Object.assign(createSeedData(), snap.data().planner);
-            if (!Array.isArray(state.categories)) state.categories = [];
-            try {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (_) {}
-            refreshCurrentViewAfterSync();
-            isApplyingRemote = false;
-          } else {
-            window.__chadmodePushCloudState();
-          }
-        });
-      } else {
-        currentUser = null;
-        authBtn.textContent = "Sign In";
-        authBtn.title = "Guest mode — Click to Sign In with Google";
-      }
-    });
   </script>
 </body>
 </html>
